@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de" data-page="guide-server">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      html {
+        color-scheme: light dark;
+        background: light-dark(#f8f8f8, #101113);
+      }
+    </style>
+    <script>
+      try {
+        const choice = localStorage.getItem("loge.theme");
+        if (["light", "dark"].includes(choice))
+          document.documentElement.style.colorScheme = choice;
+      } catch {}
+    </script>
+    <title>Loge Server einrichten — Loge</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="docs.css" />
+  </head>
+  <body>
+    <div id="site"></div>
+    <script src="site.js"></script>
+    <script src="faq.js"></script>
+    <script src="docs.js"></script>
+  </body>
+</html>

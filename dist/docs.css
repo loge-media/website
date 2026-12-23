@@ -1,0 +1,245 @@
+/* The guides and the FAQ page */
+@font-face {
+  font-family: "Geist Mono";
+  src: url(geist-mono.woff2);
+}
+.docs {
+  width: min(1080px, 88%);
+  margin: 64px auto 0;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 680px);
+  gap: 84px;
+}
+aside {
+  position: sticky;
+  top: 106px;
+  align-self: start;
+  max-height: calc(100vh - 130px);
+  overflow: auto;
+}
+aside nav {
+  position: static;
+  transform: none;
+  display: grid;
+  gap: 14px;
+  font-size: 16px;
+}
+aside a {
+  justify-content: start;
+  text-align: left;
+}
+aside ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0 0 0 16px;
+  border-left: 1px solid light-dark(#ddd, #343539);
+}
+aside li {
+  border: 0;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+aside li a {
+  color: light-dark(#606064, #bbbcc2);
+  align-items: baseline;
+}
+aside i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.1em;
+}
+header [aria-current="page"],
+aside [aria-current="page"] {
+  font-weight: 650;
+}
+.docs h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  text-wrap: balance;
+}
+.docs p {
+  font-size: 17px;
+  margin: 0 0 18px;
+}
+.docs .lead {
+  font-size: clamp(18px, 1.6vw, 21px);
+  margin: 18px 0 30px;
+}
+.docs section {
+  width: auto;
+  margin: 52px 0 0;
+}
+.docs h2 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 14px;
+}
+.docs h2 i {
+  flex: none;
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: light-dark(#141416, #fafafa);
+  color: light-dark(white, #141416);
+}
+.text b {
+  font-weight: 600;
+  color: light-dark(#121213, #f6f6f7);
+}
+.text p a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text section > ul,
+.text section > ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: light-dark(#606064, #bbbcc2);
+}
+.text section > ul li,
+.text section > ol li {
+  border: 0;
+  padding: 0 0 10px 4px;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.022em;
+}
+.docs .tip {
+  background: light-dark(white, #1c1d21);
+  border-radius: 16px;
+  padding: 18px 22px;
+  font-size: 16px;
+}
+dl {
+  margin: 0 0 20px;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid light-dark(#ddd, #343539);
+  line-height: 1.5;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  color: light-dark(#606064, #bbbcc2);
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid light-dark(#0002, #ffffff1c);
+  margin: 6px 0 22px;
+}
+.code {
+  position: relative;
+  margin: 0 0 20px;
+}
+pre {
+  margin: 0;
+  overflow-x: auto;
+  background: #141416;
+  color: #f1f1f3;
+  border: 1px solid light-dark(transparent, #343539);
+  border-radius: 16px;
+  padding: 18px 64px 18px 20px;
+  line-height: 1.6;
+}
+pre,
+code {
+  font-family: "Geist Mono", monospace;
+  font-size: 14px;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.code button {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #f1f1f3;
+  background: #2a2b30;
+}
+.code button:hover {
+  background: #3b3c42;
+}
+.further {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 72px;
+}
+.further a {
+  justify-content: start;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 18px;
+  font-weight: 550;
+  background: light-dark(white, #1c1d21);
+}
+.further a > :last-child {
+  margin-left: auto;
+}
+.further a:hover {
+  background: light-dark(#eee, #292a2e);
+}
+@media (max-width: 850px) {
+  .docs {
+    display: block;
+    margin-top: 28px;
+  }
+  aside {
+    position: static;
+    margin-bottom: 34px;
+  }
+  aside nav {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 60px;
+    background: light-dark(#e9e9ea, #222327);
+    font-size: 14px;
+  }
+  aside nav > a {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 11px 8px;
+    border-radius: 40px;
+  }
+  aside nav > [aria-current="page"] {
+    background: light-dark(white, #45464c);
+  }
+  aside ul {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .docs h2 {
+    font-size: 25px;
+  }
+  dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .further {
+    grid-template-columns: 1fr;
+  }
+}

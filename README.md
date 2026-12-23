@@ -1,0 +1,26 @@
+# Loge website
+
+The German and English pages for [loge-media.com](https://loge-media.com), including the interactive player demo, the Desktop and Server guides, and the FAQ. The [Loge application](https://github.com/loge-media/loge) lives in a separate repository.
+
+## Preview
+
+Open [dist/index.html](dist/index.html) directly in a browser. The files in `dist/` are the editable source. No bundler, account, application server or media library is required.
+
+A web host should resolve extensionless URLs to the matching HTML files, serve `404.html` for unknown paths and support byte ranges for media playback. [worker.js](worker.js) provides range handling for the small demo clips on a Workers deployment with an `ASSETS` binding. Hosting configuration is separate.
+
+## Editing
+
+- [site.js](dist/site.js) defines shared navigation, theme and language selection.
+- [app.js](dist/app.js) builds the homepage. [player.js](dist/player.js) and [player.css](dist/player.css) implement the in-page demo.
+- [docs.js](dist/docs.js) and [faq.js](dist/faq.js) contain the guides and answers.
+
+Check changes in both languages and themes, including the player controls on a narrow screen. The demo uses fictional titles, generated artwork and short synthetic clips. The guide screenshots show the Loge setup wizard with example data.
+
+## Credits and licenses
+
+The player demo adapts the [Loge player](https://github.com/loge-media/loge/tree/8a45718/player/src) for a smaller, embedded screen with a fictional catalogue. Its editable JavaScript and CSS are included here, under the [GNU AGPL version 3](dist/AGPL-3.0.txt). The guides illustrate the same project's setup interface.
+
+- [Lucide and Feather icons](dist/lucide-LICENSE.txt) (ISC and MIT)
+- [Geist](dist/geist-LICENSE.txt) and [Geist Mono](dist/geist-mono-LICENSE.txt) (SIL Open Font License 1.1)
+
+These notices apply to their respective components. No additional license is granted here for other material.
