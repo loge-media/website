@@ -29,7 +29,7 @@ const local = location.protocol === "file:",
     (hash && "#" + hash),
   page = document.documentElement.dataset.page || "index",
   start = (id) => (page === "index" ? "#" + id : url("index", id));
-// The public repository. It has no releases yet, and the Docker image is not public.
+// The public repository. The Server image is public (tag latest), but there are no numbered releases and no Desktop downloads yet.
 const REPO = "https://github.com/loge-media/loge";
 const logo = '<img src="icon.svg" alt="">Loge',
   guides = t("Anleitung", "Guide"),

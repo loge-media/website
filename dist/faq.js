@@ -17,8 +17,8 @@ const faq = [
         top: true,
         q: t("Ist Loge kostenlos?", "Is Loge free?"),
         a: t(
-          `Loge selbst ist kostenlos und Open Source (AGPL-3.0). Der Code ist <a href="${REPO}">öffentlich auf GitHub</a>, fertige Downloads gibt es noch nicht. Zum Streamen brauchst du zusätzlich ein Konto bei einem Debrid-Dienst. Das ist eine andere Firma, die Filme und Serien auf schnellen Servern bereithält, damit Loge sie von dort abspielen kann. Du bezahlst sie direkt, meist ein paar Euro im Monat. Ein Gratiskonto reicht nicht, Loge lehnt es ab.</p><p>Für das beste Erlebnis empfehlen wir ein Debrid-Konto. Loge Desktop streamt nur und braucht praktisch immer eines. Loge Server geht auch ohne: Es lädt Filme und Serien dann herunter, was länger dauert und Speicherplatz braucht. Dateien, die du schon hast, spielt es ebenfalls ab.`,
-          `Loge itself is free and open source (AGPL-3.0). The code is <a href="${REPO}">public on GitHub</a>, but there are no ready-made downloads yet. For streaming, you also need an account with a debrid service. That is another company, which keeps films and series ready on fast servers so Loge can play them from there. You pay it directly, usually a few euros a month. A free plan is not enough: Loge does not accept it.</p><p>For the best results we recommend a debrid account. Loge Desktop only streams, so it practically always needs one. Loge Server also works without one: it then downloads films and series, which is slower and needs storage. It also plays files you already have.`,
+          `Loge selbst ist kostenlos und Open Source (AGPL-3.0). Der Code ist <a href="${REPO}">öffentlich auf GitHub</a>, Loge Server gibt es als Docker-Image. Für Desktop gibt es noch keinen Download. Zum Streamen brauchst du zusätzlich ein Konto bei einem Debrid-Dienst. Das ist eine andere Firma, die Filme und Serien auf schnellen Servern bereithält, damit Loge sie von dort abspielen kann. Du bezahlst sie direkt, meist ein paar Euro im Monat. Ein Gratiskonto reicht nicht, Loge lehnt es ab.</p><p>Für das beste Erlebnis empfehlen wir ein Debrid-Konto. Loge Desktop streamt nur und braucht praktisch immer eines. Loge Server geht auch ohne: Es lädt Filme und Serien dann herunter, was länger dauert und Speicherplatz braucht. Dateien, die du schon hast, spielt es ebenfalls ab.`,
+          `Loge itself is free and open source (AGPL-3.0). The code is <a href="${REPO}">public on GitHub</a>, and Loge Server is available as a Docker image. There is no download for Desktop yet. For streaming, you also need an account with a debrid service. That is another company, which keeps films and series ready on fast servers so Loge can play them from there. You pay it directly, usually a few euros a month. A free plan is not enough: Loge does not accept it.</p><p>For the best results we recommend a debrid account. Loge Desktop only streams, so it practically always needs one. Loge Server also works without one: it then downloads films and series, which is slower and needs storage. It also plays files you already have.`,
         ),
       },
       {
@@ -108,8 +108,8 @@ const faq = [
         id: "updates",
         q: t("Wie bekomme ich Updates?", "How do I get updates?"),
         a: t(
-          "Bisher gibt es keine veröffentlichten Versionen. Server ist aber darauf vorbereitet: Es sucht einmal am Tag nach einer neuen Version, und du startest das Update im Panel. Desktop hat keine automatischen Updates. Als Tester installierst du das neue Paket über das alte, deine Einstellungen bleiben.",
-          "There are no published versions so far. Server is prepared for them: it checks for a new version once a day, and you start the update in the panel. Desktop has no automatic updates. As a tester, you install the new package over the old one, and your settings stay.",
+          "Bisher gibt es keine nummerierten Versionen. Server ist aber darauf vorbereitet: Es sucht einmal am Tag nach einer neuen Version, und du startest das Update im Panel. Desktop hat keine automatischen Updates. Als Tester installierst du das neue Paket über das alte, deine Einstellungen bleiben.",
+          "There are no numbered versions so far. Server is prepared for them: it checks for a new version once a day, and you start the update in the panel. Desktop has no automatic updates. As a tester, you install the new package over the old one, and your settings stay.",
         ),
       },
       {
@@ -128,18 +128,18 @@ const faq = [
       {
         id: "download",
         top: true,
-        q: t("Wann kann ich Loge herunterladen?", "When can I download Loge?"),
+        q: t("Kann ich Loge schon herunterladen?", "Can I download Loge yet?"),
         a: t(
-          `Dafür gibt es noch keinen Termin. Loge ist in Entwicklung. Der Code ist <a href="${REPO}">öffentlich auf GitHub</a>, aber es gibt weder einen öffentlichen Installer noch ein öffentliches Docker-Image.`,
-          `There is no date yet. Loge is in development. The code is <a href="${REPO}">public on GitHub</a>, but there is no public installer or public Docker image.`,
+          `Server ja, Desktop noch nicht. Das Docker-Image von Loge Server ist öffentlich, und die <a href="${url("guide-server")}">Server-Anleitung</a> zeigt dir den Start. Es ist ein früher Stand ohne nummerierte Versionen. Für Loge Desktop gibt es noch keinen öffentlichen Installer und keinen Termin. Den Code findest du <a href="${REPO}">auf GitHub</a>.`,
+          `Server yes, Desktop not yet. The Docker image of Loge Server is public, and the <a href="${url("guide-server")}">Server guide</a> shows you how to start it. It is an early build with no numbered versions. Loge Desktop has no public installer and no date yet. The code is <a href="${REPO}">on GitHub</a>.`,
         ),
       },
       {
         id: "code",
         q: t("Wo finde ich den Quellcode?", "Where can I find the source code?"),
         a: t(
-          `Auf <a href="${REPO}">github.com/loge-media/loge</a>. Dort kannst du den Code lesen und Fehler melden. Er steht unter der Lizenz AGPL-3.0. Fertige Pakete findest du dort noch nicht.`,
-          `On <a href="${REPO}">github.com/loge-media/loge</a>. You can read the code and report bugs there. It is licensed under AGPL-3.0. There are no ready-made packages there yet.`,
+          `Auf <a href="${REPO}">github.com/loge-media/loge</a>. Dort kannst du den Code lesen und Fehler melden. Er steht unter der Lizenz AGPL-3.0. Fertige Pakete für Desktop findest du dort noch nicht.`,
+          `On <a href="${REPO}">github.com/loge-media/loge</a>. You can read the code and report bugs there. It is licensed under AGPL-3.0. There are no ready-made Desktop packages there yet.`,
         ),
       },
       {

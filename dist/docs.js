@@ -209,8 +209,8 @@ const serverGuide = {
   ),
   intro:
     tip(
-      "Der Code von Loge ist öffentlich, das fertige Docker-Image derzeit nicht. Das bekommen bisher nur Tester. Diese Anleitung zeigt dir, was dich erwartet.",
-      "Loge's code is public, but the ready-made Docker image is not and only goes to testers so far. This guide shows you what to expect.",
+      "Loge Server ist in einem frühen Stand. Das Docker-Image ist öffentlich, nummerierte Versionen gibt es noch nicht.",
+      "Loge Server is at an early stage. The Docker image is public, but there are no numbered versions yet.",
     ) + p(...ENGLISH),
   steps: [
     {
@@ -245,19 +245,23 @@ const serverGuide = {
       id: "container",
       title: t("Container starten", "Start the container"),
       body:
-        tip(
-          "Das Docker-Image ist derzeit nicht öffentlich. Deshalb steht hier kein Startbefehl. Tester bekommen ihn von uns.",
-          "The Docker image is not public at the moment, so there is no start command here. Testers get it from us.",
-        ) +
         p(
           "Loge selbst ist ein einziger Container. Er bekommt den Port 8080 für das Panel, ein Volume für seine Einstellungen und Zugriff auf den Docker-Socket.",
           "Loge itself is a single container. It gets port 8080 for the panel, a volume for its settings and access to the Docker socket.",
         ) +
-        p("Nach dem Start zeigt dir dieser Befehl den einmaligen Einrichtungscode:", "Once it runs, this command shows the one-time setup token:") +
+        p("Starte ihn auf dem Server mit diesem Befehl:", "Start it on the server with this command:") +
+        code(
+          "docker run -d --name loge --restart unless-stopped \\\n  -p 8080:8080 \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v loge-data:/data \\\n  ghcr.io/loge-media/loge-server:latest",
+        ) +
+        p("Danach zeigt dir dieser Befehl den einmaligen Einrichtungscode:", "This command then shows the one-time setup token:") +
         code("docker logs loge") +
         tip(
           "Loge legt die übrigen Container selbst an und bekommt dafür über den Docker-Socket Zugriff auf Docker. Container, die es nicht erstellt hat, stoppt oder löscht es nie.",
           "Loge creates the other containers itself, so the Docker socket gives it access to Docker. It never stops or removes a container it did not create.",
+        ) +
+        p(
+          `Weitere Befehle und Details stehen in der <a href="${REPO}#run">Beschreibung auf GitHub</a> (Englisch).`,
+          `The <a href="${REPO}#run">README on GitHub</a> has more commands and details.`,
         ),
     },
     {
@@ -456,11 +460,12 @@ const serverGuide = {
           [
             t("Passwort vergessen", "Forgot your password"),
             t(
-              "Wer auf dem Server Zugriff auf Docker hat, kann ein neues setzen. Als Tester frag uns nach dem Befehl.",
-              "Anyone with access to Docker on the server can set a new one. As a tester, ask us for the command.",
+              "Dieser Befehl auf dem Server setzt ein neues, zeigt es einmal an und meldet alle Browser ab:",
+              "This command on the server sets a new one, shows it once and signs every browser out:",
             ),
           ],
-        ),
+        ) +
+        code(`docker run --rm --volumes-from loge \\\n  "$(docker inspect -f '{{.Image}}' loge)" password`),
     },
   ],
 };
