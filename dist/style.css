@@ -6,6 +6,8 @@
   box-sizing: border-box;
 }
 html {
+  color-scheme: light dark;
+  background: light-dark(#f8f8f8, #101113);
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
@@ -31,6 +33,25 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.55em;
+}
+/* Read out, not shown */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+noscript {
+  display: block;
+  max-width: 620px;
+  margin: 18vh auto 0;
+  padding: 0 6%;
+}
+noscript a {
+  display: inline;
+  text-decoration: underline;
 }
 button[hidden] {
   display: none;
@@ -312,6 +333,17 @@ article div {
   align-items: center;
   margin: 15px 0;
 }
+article h3 small {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: light-dark(#ececee, #2b2c31);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  vertical-align: middle;
+}
 article .pill {
   margin-top: 20px;
 }
@@ -394,6 +426,8 @@ footer {
   gap: 10px 22px;
 }
 .row a,
+#setup p a,
+footer > a:last-child,
 details p a {
   display: inline;
   text-decoration: underline;
@@ -426,10 +460,16 @@ details p a {
   nav.open {
     display: grid;
     top: 100%;
+    left: 0;
+    transform: none;
     background: #f8f8f8;
     width: 100%;
-    padding: 24px;
+    padding: 10px 5%;
+    gap: 0;
     box-shadow: 0 14px 16px #0001;
+  }
+  nav.open a {
+    min-height: 48px;
   }
   #menu {
     display: flex;

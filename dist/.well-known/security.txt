@@ -1,0 +1,6 @@
+# Please report security problems of Loge and of this website privately, through GitHub.
+Contact: https://github.com/loge-media/loge/security/advisories/new
+Policy: https://github.com/loge-media/loge/blob/master/SECURITY.md
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, de
+Canonical: https://loge-media.com/.well-known/security.txt

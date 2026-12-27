@@ -1,0 +1,10 @@
+# Sent by Cloudflare with every file. A static host that does not know this file ignores it.
+# Everything comes from this address. `blob:` is for the demo's subtitles, which player.js writes itself.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' blob:; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

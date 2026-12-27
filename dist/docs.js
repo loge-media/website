@@ -1,29 +1,30 @@
 // The guides (guide-desktop.html, guide-server.html) and the FAQ page: one layout, the page's name is in <html data-page>.
+// A tap opens the picture alone, where it can be enlarged
 const shot = (name, height, alt) =>
-  `<img class="shot" src="${name}.webp" width="1520" height="${height}" loading="lazy" alt="${alt}">`;
+  `<a class="full" href="${name}.webp" title="${t("Bild in voller Grösse", "Full-size picture")}"><img class="shot" src="${name}.webp" width="1520" height="${height}" loading="lazy" alt="${alt}"></a>`;
 const p = (de, eng) => `<p>${t(de, eng)}</p>`;
 const tip = (de, eng) => `<p class="tip">${t(de, eng)}</p>`;
 const list = (...rows) => `<ul>${rows.map(([de, eng]) => `<li>${t(de, eng)}</li>`).join("")}</ul>`;
 const facts = (...rows) =>
   `<dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
-const code = (text) =>
-  `<div class="code"><pre tabindex="0">${text.replace(/</g, "&lt;")}</pre><button type="button" data-copy aria-label="${t("Befehl kopieren", "Copy command")}">${icon("copy")}</button></div>`;
+const code = (text, label = t("Befehl kopieren", "Copy command")) =>
+  `<div class="code"><pre tabindex="0">${text.replace(/</g, "&lt;")}</pre><button type="button" data-copy aria-label="${label}">${icon("copy")}</button></div>`;
 
 const ENGLISH = [
-  "Die Einrichtung in Loge ist vorerst auf Englisch. Die Namen der Schaltflächen stehen deshalb hier so, wie du sie dort siehst.",
+  "Das Panel von Loge ist vorerst auf Englisch. Die Namen der Schaltflächen stehen deshalb hier so, wie du sie dort siehst.",
   "Button and page names are written here exactly as you see them in Loge.",
 ];
 
 const desktopGuide = {
   title: t("Loge Desktop einrichten", "Set up Loge Desktop"),
   lead: t(
-    "Vom Testpaket bis zum ersten Film. Für dich allein an einem Rechner, ohne Docker und ohne Terminal.",
-    "From the test build to your first film. For one person on one computer, with no Docker and no terminal.",
+    "Vom Paket bis zum ersten Film. Für dich allein an einem Rechner, ohne Docker und ohne Terminal.",
+    "From the package to your first film. For one person on one computer, with no Docker and no terminal.",
   ),
   intro:
     tip(
-      "Loge Desktop ist ein Prototyp. Fertige Pakete bekommen bisher nur Tester. Diese Anleitung zeigt dir, was dich erwartet.",
-      "Loge Desktop is a prototype, and ready-made packages only go to testers so far. This guide shows you what to expect.",
+      `<b>Noch kein Download:</b> Loge Desktop ist ein Prototyp. Diese Anleitung zeigt dir, was dich erwartet. Das Paket kannst du bisher nur <a href="${DOCS}desktop.md#packaging">selbst bauen</a>. Heute benutzen kannst du <a href="${url("guide-server")}">Loge Server</a>.`,
+      `<b>No download yet:</b> Loge Desktop is a prototype. This guide shows you what to expect. So far you can only <a href="${DOCS}desktop.md#packaging">build the package yourself</a>. What you can use today is <a href="${url("guide-server")}">Loge Server</a>.`,
     ) + p(...ENGLISH),
   steps: [
     {
@@ -34,8 +35,8 @@ const desktopGuide = {
         [
           t("Rechner", "Computer"),
           t(
-            "Mac mit Apple Silicon (ab macOS 13.5), Windows 11 (x64) oder Linux x64 (Debian 12, Ubuntu 22.04 oder neuer)",
-            "Apple Silicon Mac (macOS 13.5 or later), Windows 11 (x64) or Linux x64 (Debian 12, Ubuntu 22.04 or later)",
+            "Mac mit Apple Silicon (ab macOS 13.5), Windows 10 oder 11 (x64, ausprobiert nur mit 11) oder Linux x64 (Debian 12, Ubuntu 22.04 oder neuer)",
+            "Apple Silicon Mac (macOS 13.5 or later), Windows 10 or 11 (x64, tried on 11 only) or Linux x64 (Debian 12, Ubuntu 22.04 or later)",
           ),
         ],
         [
@@ -63,8 +64,8 @@ const desktopGuide = {
           "A debrid service is another company that keeps films and series ready on fast servers. Loge plays them from there. The account usually costs a few euros a month, and Loge does not accept free plans.",
         ) +
         p(
-          "Unterstützt werden AllDebrid, Debrid-Link, Premiumize, Real-Debrid und TorBox. Kopiere in deinem Konto beim Dienst den <b>API key</b>. Das ist ein langes Passwort für Programme, du brauchst es in Schritt 5.",
-          "AllDebrid, Debrid-Link, Premiumize, Real-Debrid and TorBox are supported. In your account with the service, copy the <b>API key</b>. It is a long password for programs, and you need it in step 5.",
+          "Unterstützt werden AllDebrid, Debrid-Link, Premiumize, Real-Debrid und TorBox. Kopiere in deinem Konto beim Dienst den API-Schlüssel (englisch „API key“). Das ist ein langes Passwort für Programme, du brauchst es in Schritt 5.",
+          "AllDebrid, Debrid-Link, Premiumize, Real-Debrid and TorBox are supported. In your account with the service, copy the API key. It is a long password for programs, and you need it in step 5.",
         ),
     },
     {
@@ -95,8 +96,8 @@ const desktopGuide = {
           ],
         ) +
         tip(
-          "Die Warnungen erscheinen, weil die Testpakete noch nicht bei Apple und Microsoft signiert sind. Bestätige sie nur bei einem Paket, das du direkt von uns bekommen hast.",
-          "The warnings appear because test builds are not yet signed with Apple and Microsoft. Only confirm them for a package you got directly from us.",
+          "Die Warnungen erscheinen, weil die Pakete noch nicht bei Apple und Microsoft signiert sind. Bestätige sie nur bei einem Paket, das du selbst gebaut hast.",
+          "The warnings appear because the packages are not yet signed with Apple and Microsoft. Only confirm them for a package you built yourself.",
         ),
     },
     {
@@ -129,12 +130,12 @@ const desktopGuide = {
       title: t("Debrid-Konto verbinden", "Connect your debrid account"),
       body:
         p(
-          "Wähle <b>Yes, I have one</b>, dann deinen Dienst, und füge den API-Schlüssel ein. Mit <b>Check key</b> fragt Loge beim Dienst nach, ob er gültig und das Konto bezahlt ist.",
-          "Choose <b>Yes, I have one</b>, pick your service and paste the API key. <b>Check key</b> asks the service whether the key is valid and the account is paid.",
+          "Wähle <b>A debrid account I already have</b>, dann deinen Dienst, und füge den API-Schlüssel ein. Hast du noch kein Konto, führt dich <b>A new debrid account</b> Schritt für Schritt hin. Mit <b>Check key</b> fragt Loge beim Dienst nach, ob der Schlüssel gültig und das Konto bezahlt ist.",
+          "Choose <b>A debrid account I already have</b>, pick your service and paste the API key. If you have no account yet, <b>A new debrid account</b> takes you there step by step. <b>Check key</b> asks the service whether the key is valid and the account is paid.",
         ) +
         shot(
           "guide-desktop-sources",
-          976,
+          927,
           t("Loge fragt nach dem Debrid-Konto", "Loge asks for your debrid account"),
         ) +
         p(
@@ -191,8 +192,8 @@ const desktopGuide = {
         [
           t("Kaum etwas läuft", "Hardly anything plays"),
           t(
-            "Öffne <b>Settings → Sources</b> und prüfe, ob dein Debrid-Konto dort eingetragen ist.",
-            "Open <b>Settings → Sources</b> and check that your debrid account is entered there.",
+            "Öffne <b>Sources</b> und prüfe, ob dein Debrid-Konto dort eingetragen ist.",
+            "Open <b>Sources</b> and check that your debrid account is entered there.",
           ),
         ],
       ),
@@ -201,6 +202,23 @@ const desktopGuide = {
 };
 
 const ADDRESS = t("SERVER-ADRESSE", "SERVER-ADDRESS");
+// The same file as in the README of loge-media/loge
+const COMPOSE = `services:
+  loge:
+    image: ghcr.io/loge-media/loge-server:latest
+    container_name: loge
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - loge-data:/data
+
+volumes:
+  loge-data:
+    name: loge-data
+`;
+const TUNNEL = `ssh -L 8080:localhost:8080 ${ADDRESS}`;
 const serverGuide = {
   title: t("Loge Server einrichten", "Set up Loge Server"),
   lead: t(
@@ -209,8 +227,8 @@ const serverGuide = {
   ),
   intro:
     tip(
-      "Loge Server ist in einem frühen Stand. Das Docker-Image ist öffentlich, nummerierte Versionen gibt es noch nicht.",
-      "Loge Server is at an early stage. The Docker image is public, but there are no numbered versions yet.",
+      "Loge Server ist in einem frühen Stand. Das Docker-Image ist öffentlich, veröffentlichte Versionen gibt es noch nicht.",
+      "Loge Server is at an early stage. The Docker image is public, but there are no releases yet.",
     ) + p(...ENGLISH),
   steps: [
     {
@@ -221,15 +239,15 @@ const serverGuide = {
         [
           t("Server", "Server"),
           t(
-            "Ein x64-Rechner oder NAS, das immer läuft, mit Docker 28 oder neuer. Ab Docker 20.10 geht es auch, aber weniger gut abgeschirmt.",
-            "An x64 computer or NAS that is always on, with Docker 28 or later. Docker 20.10 and up also works, but is less well shielded.",
+            `Ein Rechner oder NAS mit Intel- oder AMD-Prozessor, das immer läuft. Dazu <a href="https://docs.docker.com/engine/install/">Docker</a> mit Compose, am besten 28 oder neuer. Ab Docker 20.10 geht es auch, aber weniger gut abgeschirmt. Für Synology gibt es <a href="${DOCS}synology.md">eigene Hinweise</a> (Englisch).`,
+            `A computer or NAS with an Intel or AMD processor that is always on. Also <a href="https://docs.docker.com/engine/install/">Docker</a> with Compose, best 28 or later. Docker 20.10 and up also works, but is less well shielded. For a Synology there are <a href="${DOCS}synology.md">notes of its own</a>.`,
           ),
         ],
         [
           t("Speicher", "Storage"),
           t(
-            "Ein Ordner auf dem Server oder eine NAS-Freigabe. Viel Platz brauchst du nur, wenn Loge herunterlädt.",
-            "A folder on the server or a NAS share. You only need a lot of space if Loge downloads.",
+            "Etwa 5 GB für die Dienste. Dazu ein Ordner auf dem Server oder eine NAS-Freigabe für deine Filme. Viel Platz brauchst du dort nur, wenn Loge herunterlädt.",
+            "About 5 GB for the services. Also a folder on the server or a NAS share for your films. You only need a lot of space there if Loge downloads.",
           ),
         ],
         [
@@ -246,22 +264,40 @@ const serverGuide = {
       title: t("Container starten", "Start the container"),
       body:
         p(
-          "Loge selbst ist ein einziger Container. Er bekommt den Port 8080 für das Panel, ein Volume für seine Einstellungen und Zugriff auf den Docker-Socket.",
-          "Loge itself is a single container. It gets port 8080 for the panel, a volume for its settings and access to the Docker socket.",
+          "Loge selbst ist ein einziger Container. Mach auf dem Server einen Ordner und speichere darin diese Datei als <b>compose.yaml</b>:",
+          "Loge itself is a single container. Make a folder on the server and save this file in it as <b>compose.yaml</b>:",
         ) +
-        p("Starte ihn auf dem Server mit diesem Befehl:", "Start it on the server with this command:") +
-        code(
-          "docker run -d --name loge --restart unless-stopped \\\n  -p 8080:8080 \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v loge-data:/data \\\n  ghcr.io/loge-media/loge-server:latest",
+        code(COMPOSE, t("Datei kopieren", "Copy file")) +
+        `<div class="warn" role="note"><p><b>${t("Bevor du startest", "Before you start")}</b></p>${list(
+          [
+            "<b>Der Docker-Socket macht Loge so mächtig wie root.</b> Wer das Panel steuert, steuert den ganzen Rechner. Gib dem Panel darum ein eigenes Passwort, das du sonst nirgends benutzt.",
+            "<b>The Docker socket makes Loge as powerful as root.</b> Whoever controls the panel controls the whole computer. So give the panel a password of its own that you use nowhere else.",
+          ],
+          [
+            "<b>Öffne Port 8080 nicht ins Internet.</b> Leite ihn auch im Router nicht weiter.",
+            "<b>Do not open port 8080 to the internet.</b> Do not forward it in your router either.",
+          ],
+          [
+            `<b>Gemieteter Server?</b> Schreib in der Datei <code>"127.0.0.1:8080:8080"</code> statt <code>"8080:8080"</code>. Das Panel öffnest du dann von deinem Rechner aus mit <code>${TUNNEL}</code> unter <code>http://localhost:8080</code>. Sperre vor der Einrichtung in der Firewall des Anbieters alle eingehenden Ports ausser SSH, denn auch die Dienste haben eigene Ports. <a href="${DOCS}install.md#a-server-on-the-internet">So geht es genau</a> (Englisch).`,
+            `<b>A rented server?</b> Write <code>"127.0.0.1:8080:8080"</code> in the file in place of <code>"8080:8080"</code>. You then open the panel from your own computer with <code>${TUNNEL}</code> at <code>http://localhost:8080</code>. Before the setup, block all incoming ports except SSH in your provider's firewall, because the services have ports of their own too. <a href="${DOCS}install.md#a-server-on-the-internet">The details</a>.`,
+          ],
+        )}</div>` +
+        p(
+          "Starte Loge in diesem Ordner. Der zweite Befehl zeigt dir den einmaligen Einrichtungscode, im Panel heisst er <b>Setup token</b>:",
+          "Start Loge in that folder. The second command shows the one-time setup token:",
         ) +
-        p("Danach zeigt dir dieser Befehl den einmaligen Einrichtungscode:", "This command then shows the one-time setup token:") +
-        code("docker logs loge") +
+        code("docker compose up -d\ndocker compose logs loge") +
+        p(
+          "Steht dort „permission denied“, setz <code>sudo</code> vor beide Befehle.",
+          "If it says “permission denied”, put <code>sudo</code> in front of both commands.",
+        ) +
         tip(
           "Loge legt die übrigen Container selbst an und bekommt dafür über den Docker-Socket Zugriff auf Docker. Container, die es nicht erstellt hat, stoppt oder löscht es nie.",
           "Loge creates the other containers itself, so the Docker socket gives it access to Docker. It never stops or removes a container it did not create.",
         ) +
         p(
-          `Weitere Befehle und Details stehen in der <a href="${REPO}#run">Beschreibung auf GitHub</a> (Englisch).`,
-          `The <a href="${REPO}#run">README on GitHub</a> has more commands and details.`,
+          `Ohne Compose geht es auch, mit <a href="${DOCS}install.md#docker-run">docker run</a>. Mehr Details stehen in der <a href="${REPO}#run">Beschreibung auf GitHub</a> (beides Englisch).`,
+          `It also works without Compose, with <a href="${DOCS}install.md#docker-run">docker run</a>. The <a href="${REPO}#run">README on GitHub</a> has more details.`,
         ),
     },
     {
@@ -271,8 +307,8 @@ const serverGuide = {
         p("Öffne im Browser die Adresse deines Servers mit Port 8080:", "In your browser, open your server's address with port 8080:") +
         code(`http://${ADDRESS}:8080`) +
         p(
-          "Gib den Code ein und lege Benutzername und Passwort fest (mindestens 10 Zeichen). Dieses Konto ist nur für das Panel. Für die Apps erstellt Loge ein eigenes Login.",
-          "Enter the token and choose a user name and password (at least 10 characters). This account is for the panel only. Loge creates a separate login for the apps.",
+          "Gib den Einrichtungscode ein und lege Benutzername und Passwort fest (mindestens 10 Zeichen). Mit diesem Konto meldest du dich im Panel und im Loge-Player an. Für die Jellyfin-Apps erstellt Loge ein eigenes Login.",
+          "Enter the setup token and choose a user name and password (at least 10 characters). You use this account for the panel and the Loge player. Loge creates a separate login for the Jellyfin apps.",
         ),
     },
     {
@@ -307,7 +343,12 @@ const serverGuide = {
           "guide-server-watch",
           1376,
           t("Loge fragt nach Inhalten und der Art zu schauen", "Loge asks what and how you want to watch"),
-        ),
+        ) +
+        p(
+          "Bei <b>Quality</b> passt <b>1080p, sensible sizes</b> für die meisten. Darunter stehen die <b>Extras</b>, zum Beispiel Wünsche und Untertitel. Den Loge-Player aus der Demo bekommst du nur, wenn du hier <b>Player</b> ankreuzt. Er ist noch eine Vorschau und deshalb zuerst ausgeschaltet.",
+          "Under <b>Quality</b>, <b>1080p, sensible sizes</b> suits most people. Below it are the <b>Extras</b>, such as requests and subtitles. You only get the Loge player from the demo if you tick <b>Player</b> here. It is still a preview, so it is off at first.",
+        ) +
+        shot("guide-server-extras", 580, t("Die Extras, Player ist nicht angekreuzt", "The extras, with Player not ticked")),
     },
     {
       id: "storage",
@@ -382,13 +423,13 @@ const serverGuide = {
       title: t("Debrid-Konto verbinden", "Connect your debrid account"),
       body:
         p(
-          "Wähle <b>Yes, I have one</b>, dann deinen Dienst, und füge den API-Schlüssel aus deinem Konto ein. <b>Check key</b> prüft ihn, <b>Continue and set up</b> richtet alles ein.",
-          "Choose <b>Yes, I have one</b>, pick your service and paste the API key from your account. <b>Check key</b> checks it, and <b>Continue and set up</b> does the rest.",
+          "Wähle <b>A debrid account I already have</b>, dann deinen Dienst, und füge den API-Schlüssel aus deinem Konto ein. Hast du noch kein Konto, führt dich <b>A new debrid account</b> Schritt für Schritt hin. <b>Check key</b> prüft den Schlüssel, <b>Continue and set up</b> richtet alles ein.",
+          "Choose <b>A debrid account I already have</b>, pick your service and paste the API key from your account. If you have no account yet, <b>A new debrid account</b> takes you there step by step. <b>Check key</b> checks the key, and <b>Continue and set up</b> does the rest.",
         ) +
-        shot("guide-server-sources", 976, t("Loge fragt nach dem Debrid-Konto", "Loge asks for your debrid account")) +
+        shot("guide-server-sources", 928, t("Loge fragt nach dem Debrid-Konto", "Loge asks for your debrid account")) +
         p(
-          `Hast du keines, wähle <b>No</b>. Loge lädt dann über deine eigene Internetleitung herunter. Was das bedeutet, steht in den <a href="${url("faq", "without")}">FAQ</a>.`,
-          `If you do not have one, choose <b>No</b>. Loge then downloads over your own internet connection. The <a href="${url("faq", "without")}">FAQ</a> explains what that means.`,
+          `Ohne Debrid wählst du <b>No debrid account</b>. Loge lädt dann über deine eigene Internetleitung herunter. Was das bedeutet, steht in den <a href="${url("faq", "without")}">FAQ</a>. Es geht auch <a href="${url("faq", "own")}">nur mit eigenen Dateien</a>.`,
+          `Without one, choose <b>No debrid account</b>. Loge then downloads over your own internet connection. The <a href="${url("faq", "without")}">FAQ</a> explains what that means. You can also use <a href="${url("faq", "own")}">only your own files</a>.`,
         ),
     },
     {
@@ -418,26 +459,40 @@ const serverGuide = {
           ],
         ]
           .map(([de, eng]) => `<li>${t(de, eng)}</li>`)
-          .join("")}</ol>`,
+          .join("")}</ol>` +
+        p(
+          `Den Loge-Player öffnest du im Browser unter <code>http://${ADDRESS}:8090</code>, wenn du ihn in Schritt 3 eingeschaltet hast.`,
+          `Open the Loge player in a browser at <code>http://${ADDRESS}:8090</code>, if you switched it on in step 3.`,
+        ),
     },
     {
       id: "daily",
       plain: true,
       title: t("Im Alltag", "Everyday use"),
-      body: list(
-        [
-          "<b>Aktualisieren:</b> <b>Updates</b> zeigt neue Versionen, sobald es welche gibt. Das Update startest du dort.",
-          "<b>Update:</b> <b>Updates</b> shows new versions once there are any. You start the update there.",
-        ],
-        [
-          "<b>Ändern:</b> Unter <b>Settings</b> findest du alle Schritte wieder.",
-          "<b>Change something:</b> All the steps are under <b>Settings</b>.",
-        ],
-        [
-          "<b>Überblick:</b> <b>Services</b> zeigt den Zustand jedes Dienstes und das Login für die Apps.",
-          "<b>Overview:</b> <b>Services</b> shows the state of every service and the login for apps.",
-        ],
-      ),
+      body:
+        list(
+          [
+            "<b>Ändern:</b> Unter <b>Settings</b> findest du alle Schritte wieder.",
+            "<b>Change something:</b> All the steps are under <b>Settings</b>.",
+          ],
+          [
+            "<b>Überblick:</b> <b>Services</b> zeigt den Zustand jedes Dienstes und das Login für die Apps.",
+            "<b>Overview:</b> <b>Services</b> shows the state of every service and the login for apps.",
+          ],
+          [
+            `<b>Entfernen:</b> Deine Filme bleiben dabei liegen. Die Schritte stehen <a href="${DOCS}uninstall.md">auf GitHub</a> (Englisch).`,
+            `<b>Remove:</b> Your films stay where they are. The steps are <a href="${DOCS}uninstall.md">on GitHub</a>.`,
+          ],
+        ) +
+        p(
+          "<b>Aktualisieren:</b> Veröffentlichte Versionen gibt es noch nicht, darum holst du den neuesten Stand selbst. Speichere zuerst eine Sicherung: <b>Updates → Download backup</b>. Dann im Ordner mit der Datei:",
+          "<b>Update:</b> There are no releases yet, so you fetch the newest state yourself. Save a backup first: <b>Updates → Download backup</b>. Then, in the folder with the file:",
+        ) +
+        code("docker compose pull\ndocker compose up -d") +
+        p(
+          `Klicke danach im Panel unter <b>Settings → Apply</b> auf <b>Apply</b>, damit die Dienste nachziehen. Hast du Loge mit <b>docker run</b> gestartet, gelten <a href="${DOCS}updates.md#before-the-first-release">diese Schritte</a> (Englisch).`,
+          `After that, press <b>Apply</b> in the panel under <b>Settings → Apply</b>, so that the services follow. If you started Loge with <b>docker run</b>, use <a href="${DOCS}updates.md#before-the-first-release">these steps</a>.`,
+        ),
     },
     {
       id: "help",
@@ -481,8 +536,8 @@ const title = guide ? guide.title : t("Fragen und Antworten", "Questions and ans
     : t("Alles, was du vor dem ersten Film wissen willst.", "Everything you want to know before your first film.");
 document.title = title + " — Loge";
 const pages = [
-  ["guide-desktop", "Loge Desktop", "laptop"],
   ["guide-server", "Loge Server", "server"],
+  ["guide-desktop", "Loge Desktop", "laptop"],
   ["faq", "FAQ", "plus"],
 ];
 const onPage = `<ul>${steps.map((s) => `<li><a href="#${s.id}">${s.n ? `<i>${s.n}</i>` : ""}${s.title}</a></li>`).join("")}</ul>`;

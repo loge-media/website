@@ -94,7 +94,9 @@ aside [aria-current="page"] {
   font-weight: 600;
   color: light-dark(#121213, #f6f6f7);
 }
-.text p a {
+.text p a,
+.text li a,
+.text dd a {
   display: inline;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -137,6 +139,34 @@ dd {
   margin: 0;
   color: light-dark(#606064, #bbbcc2);
 }
+.warn {
+  margin: 0 0 20px;
+  padding: 18px 22px 8px;
+  border: 1px solid light-dark(#e0a13a, #a8792e);
+  border-left-width: 5px;
+  border-radius: 16px;
+  background: light-dark(#fff8ea, #2a2316);
+}
+.warn p {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.warn ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.warn li {
+  border: 0;
+  padding: 0 0 12px 4px;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.022em;
+  color: light-dark(#4c4a45, #d5d1c8);
+}
+.full {
+  display: block;
+  cursor: zoom-in;
+}
 .shot {
   display: block;
   width: 100%;
@@ -145,18 +175,22 @@ dd {
   border: 1px solid light-dark(#0002, #ffffff1c);
   margin: 6px 0 22px;
 }
+/* The button has a column of its own, so it never covers a long line */
 .code {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   margin: 0 0 20px;
+  background: #141416;
+  border: 1px solid light-dark(transparent, #343539);
+  border-radius: 16px;
 }
 pre {
   margin: 0;
   overflow-x: auto;
-  background: #141416;
   color: #f1f1f3;
-  border: 1px solid light-dark(transparent, #343539);
-  border-radius: 16px;
-  padding: 18px 64px 18px 20px;
+  border-radius: 16px 0 0 16px;
+  padding: 18px 12px 18px 20px;
   line-height: 1.6;
 }
 pre,
@@ -168,9 +202,7 @@ code {
   overflow-wrap: anywhere;
 }
 .code button {
-  position: absolute;
-  top: 9px;
-  right: 9px;
+  margin: 9px;
   width: 40px;
   height: 40px;
   border-radius: 10px;

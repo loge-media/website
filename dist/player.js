@@ -39,7 +39,14 @@
       "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728",
   };
   const glyph = (name, size = 20, weight = 2) =>
-    `<svg class="i-${name}" aria-hidden="true" style="width:${size}px;height:${size}px" viewBox="0 0 24 24" fill="${["pause", "play", "star", "stop"].includes(name) ? "currentColor" : "none"}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="${weight}"><path d="${shapes[name]}"/></svg>`;
+    `<svg class="i-${name}" aria-hidden="true" data-style="width:${size}px;height:${size}px" viewBox="0 0 24 24" fill="${["pause", "play", "star", "stop"].includes(name) ? "currentColor" : "none"}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="${weight}"><path d="${shapes[name]}"/></svg>`;
+
+  /** Put HTML in place. The site's CSP refuses style attributes, so `data-style` is applied from here. */
+  const draw = (box, html) => {
+    box.innerHTML = html;
+    for (const el of box.querySelectorAll("[data-style]"))
+      el.style.cssText = el.dataset.style;
+  };
 
   // ---------------------------------------------------------------- titles
   // The numbers are the media files' names. `lines`: subtitles, evenly spread over the clip.
@@ -182,10 +189,10 @@
     `<div class="${cls}" role="heading" aria-level="${level}">${text}</div>`;
   const bar = (id) =>
     progress[id]
-      ? `<span class="ap-progress"><i style="width:${Math.round((100 * progress[id]) / seconds(id))}%"></i></span>`
+      ? `<span class="ap-progress"><i data-style="width:${Math.round((100 * progress[id]) / seconds(id))}%"></i></span>`
       : "";
   const poster = (id) =>
-    `<button type="button" class="ap-poster" data-item="${id}"><span class="ap-art"><img src="${id}.webp" alt="" ${id === 0 ? 'style="object-position:78%"' : ""}>${favourites.has(id) ? `<span class="ap-fav">${glyph("heart", 14)}</span>` : ""}${titles[id].episodes ? "" : bar(id)}</span><b>${titles[id].name}</b><small>${titles[id].year}</small></button>`;
+    `<button type="button" class="ap-poster" data-item="${id}"><span class="ap-art"><img src="${id}.webp" alt="" ${id === 0 ? 'data-style="object-position:78%"' : ""}>${favourites.has(id) ? `<span class="ap-fav">${glyph("heart", 14)}</span>` : ""}${titles[id].episodes ? "" : bar(id)}</span><b>${titles[id].name}</b><small>${titles[id].year}</small></button>`;
   const wide = (id, inSeries) => {
     const label = isEpisode(id)
       ? inSeries
@@ -290,9 +297,11 @@
       [titles[id].name, titles[id].genre].join(" ").toLowerCase().includes(q),
     );
     if (q.length >= 2 && found.length) {
-      box.innerHTML =
+      draw(
+        box,
         heading(t("In deiner Bibliothek", "In your library"), "ap-h2") +
-        `<div class="ap-grid">${found.map(poster).join("")}</div>`;
+          `<div class="ap-grid">${found.map(poster).join("")}</div>`,
+      );
     } else {
       box.textContent =
         q.length < 2
@@ -313,11 +322,14 @@
     openMenu = null;
     view = next;
     const account = `<span class="ap-avatar" aria-hidden="true">M</span>`;
-    screen.innerHTML = `<div class="ap-scroll" tabindex="-1">${views[view.page]()}</div>
+    draw(
+      screen,
+      `<div class="ap-scroll" tabindex="-1">${views[view.page]()}</div>
       <div class="ap-bar"><button type="button" class="ap-brand" data-go="start" aria-label="Loge – Start"><span class="ap-mark"></span>Loge</button>
         <div class="ap-nav ap-glass" role="navigation" aria-label="${words.nav}">${pages.map(([page, name]) => link(page, "", name)).join("")}</div>
         <div class="ap-tools">${link("search", "ap-round ap-glass", glyph("search", 17, 1.8), `aria-label="${words.searchLabel}"`)}${account}</div></div>
-      <div class="ap-tabs" role="navigation" aria-label="${words.nav}">${[...pages, ["search", words.search]].map(([page, name]) => link(page, "", glyph(page, 23, 1.8) + name)).join("")}</div>`;
+      <div class="ap-tabs" role="navigation" aria-label="${words.nav}">${[...pages, ["search", words.search]].map(([page, name]) => link(page, "", glyph(page, 23, 1.8) + name)).join("")}</div>`,
+    );
     const scroll = screen.querySelector(".ap-scroll");
     const top = screen.querySelector(".ap-bar");
     scroll.onscroll = () =>
@@ -386,7 +398,9 @@
       ? `<source src="${id}.mp3" type="audio/mpeg">`
       : `<source src="${clip}.mp4" type="video/mp4"><source src="${clip}.webm" type="video/webm">`;
 
-    screen.innerHTML = `<div class="ap-watch paused" tabindex="-1" ${title.still ? `style="background-image:url(${id}.webp)"` : ""}>
+    draw(
+      screen,
+      `<div class="ap-watch paused" tabindex="-1" ${title.still ? `data-style="background-image:url(${id}.webp)"` : ""}>
       <video playsinline>${file}${tracks.map(([lang, url]) => `<track kind="subtitles" srclang="${lang}" src="${url}">`).join("")}</video>
       <div class="ap-tap"></div>
       <div class="ap-big">${glyph("play", 36)}</div>
@@ -423,7 +437,8 @@
         </div>
       </div>
       <div class="ap-status" role="status"></div>
-    </div>`;
+    </div>`,
+    );
 
     const box = screen.firstElementChild;
     const video = box.querySelector("video");
@@ -444,7 +459,7 @@
     const say = (text) => {
       clearTimeout(waitTimer);
       box.classList.toggle("waiting", Boolean(text));
-      status.innerHTML = text ? glyph("loader") + text : "";
+      draw(status, text ? glyph("loader") + text : "");
     };
     // Controls: shown on every sign of life, gone after 3 s of playback
     function poke() {

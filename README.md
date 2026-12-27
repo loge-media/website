@@ -6,13 +6,14 @@ The German and English pages for [loge-media.com](https://loge-media.com), inclu
 
 Open [dist/index.html](dist/index.html) directly in a browser. The files in `dist/` are the editable source. No bundler, account, application server or media library is required.
 
-A web host should resolve extensionless URLs to the matching HTML files, serve `404.html` for unknown paths and support byte ranges for media playback. [worker.js](worker.js) provides range handling for the small demo clips on a Workers deployment with an `ASSETS` binding. Hosting configuration is separate.
+A web host should resolve extensionless URLs to the matching HTML files, serve `404.html` for unknown paths and support byte ranges for media playback. [worker.js](worker.js) provides range handling for the small demo clips on a Workers deployment with an `ASSETS` binding. Hosting configuration is separate. [dist/_headers](dist/_headers) sets the security headers, in the format Cloudflare reads. Its content security policy allows no inline scripts or styles, so keep both in files. Another host needs the same headers in its own configuration.
 
 ## Editing
 
-- [site.js](dist/site.js) defines shared navigation, theme and language selection.
+- [site.js](dist/site.js) defines shared navigation, theme and language selection. [theme.js](dist/theme.js) applies the saved theme before the page appears.
 - [app.js](dist/app.js) builds the homepage. [player.js](dist/player.js) and [player.css](dist/player.css) implement the in-page demo.
 - [docs.js](dist/docs.js) and [faq.js](dist/faq.js) contain the guides and answers.
+- [security.txt](dist/.well-known/security.txt) says where to report a vulnerability. Renew its `Expires` date before it passes.
 
 Check changes in both languages and themes, including the player controls on a narrow screen. The demo uses fictional titles, generated artwork and short synthetic clips. The guide screenshots show the Loge setup wizard with example data.
 

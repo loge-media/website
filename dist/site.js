@@ -1,8 +1,12 @@
 // Lucide and Feather icon paths are covered by lucide-LICENSE.txt.
 // Shared by every page: language, icons, header, footer and appearance.
-const en = new URLSearchParams(location.search).get("lang") === "en",
+const asked = new URLSearchParams(location.search).get("lang"),
+  // Without ?lang= the browser's language counts: German, or else English
+  preferred = /^de\b/i.test(navigator.language) ? "de" : "en",
+  lang = asked === "de" || asked === "en" ? asked : preferred,
+  en = lang === "en",
   t = (a, b) => (en ? b : a);
-document.documentElement.lang = en ? "en" : "de";
+document.documentElement.lang = lang;
 const paths = {
   system: "M2 4h20v13H2zM8 21h8m-4-4v4",
   dark: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
@@ -25,12 +29,15 @@ const local = location.protocol === "file:",
   // On Cloudflare the pages have no ".html" and the start page is "./". Opened as files, they need their names.
   url = (page, hash = "") =>
     (page === "index" ? (local ? "index.html" : "./") : page + (local ? ".html" : "")) +
-    (en ? "?lang=en" : "") +
+    (lang === preferred ? "" : "?lang=" + lang) +
     (hash && "#" + hash),
   page = document.documentElement.dataset.page || "index",
   start = (id) => (page === "index" ? "#" + id : url("index", id));
-// The public repository. The Server image is public (tag latest), but there are no numbered releases and no Desktop downloads yet.
-const REPO = "https://github.com/loge-media/loge";
+// The public repository. The Server image is public (tag latest), but there are no releases and no Desktop downloads yet.
+const REPO = "https://github.com/loge-media/loge",
+  DOCS = REPO + "/blob/master/docs/",
+  SITE = "https://github.com/loge-media/website",
+  REPORT = REPO + "/security/advisories/new"; // private; the same address as in .well-known/security.txt
 const logo = '<img src="icon.svg" alt="">Loge',
   guides = t("Anleitung", "Guide"),
   avail = t("Verfügbarkeit", "Availability"),
@@ -38,22 +45,29 @@ const logo = '<img src="icon.svg" alt="">Loge',
   nav = [
     [start("player"), "Player"],
     [start("editions"), t("Editionen", "Editions")],
-    [url("guide-desktop"), guides, page.startsWith("guide")],
+    [url("guide-server"), guides, page.startsWith("guide")],
     [url("faq"), "FAQ", page === "faq"],
   ];
-const header = `<header><div class="bar">${brand}<nav>${nav.map(([href, l, on]) => `<a href="${href}"${on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav><div class="tools"><label class="theme"><span></span><select id="theme" aria-label="${t("Darstellung", "Appearance")}"><option value="system">System</option><option value="light">${t("Hell", "Light")}</option><option value="dark">${t("Dunkel", "Dark")}</option></select></label><a id="lang" href="?lang=${en ? "de" : "en"}" aria-label="${en ? "Deutsch" : "English"}">${icon("globe")}${en ? "DE" : "EN"}</a><a class="pill" href="${start("status")}">${avail}</a><button id="menu" aria-label="${t("Menü", "Menu")}" aria-expanded="false">${icon("menu")}</button></div></div></header>`,
-  footer = `<footer>${brand}<span class="links"><a href="${url("guide-desktop")}">Loge Desktop</a><a href="${url("guide-server")}">Loge Server</a><a href="${url("faq")}">FAQ</a><a href="${REPO}">GitHub</a></span><span>AGPL-3.0</span></footer>`;
+const header = `<header><div class="bar">${brand}<nav>${nav.map(([href, l, on]) => `<a href="${href}"${on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav><div class="tools"><label class="theme"><span></span><select id="theme" aria-label="${t("Darstellung", "Appearance")}"><option value="system">System</option><option value="light">${t("Hell", "Light")}</option><option value="dark">${t("Dunkel", "Dark")}</option></select></label><a id="lang" href="?lang=${en ? "de" : "en"}" hreflang="${en ? "de" : "en"}">${icon("globe")}${en ? "DE" : "EN"}<span class="sr" lang="${en ? "de" : "en"}">: ${en ? "Deutsch" : "English"}</span></a><a class="pill" href="${start("status")}">${avail}</a><button id="menu" aria-label="${t("Menü", "Menu")}" aria-expanded="false">${icon("menu")}</button></div></div></header>`,
+  footer = `<footer>${brand}<span class="links"><a href="${url("guide-server")}">Loge Server</a><a href="${url("guide-desktop")}">Loge Desktop</a><a href="${url("faq")}">FAQ</a><a href="${url("faq", "contact")}">${t("Fehler oder Lücke melden", "Report a problem")}</a><a href="${REPO}">GitHub</a></span><a href="AGPL-3.0.txt">AGPL-3.0</a></footer>`;
 const $ = (s) => document.querySelector(s),
   all = (s) => document.querySelectorAll(s);
 /** After the page is in place: menu, language and appearance. */
 function wire() {
-  $("#menu").onclick = () =>
-    $("#menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
-  $("header").addEventListener("click", (e) => {
-    if (e.target.closest("a")) {
-      $("nav").classList.remove("open");
-      $("#menu").setAttribute("aria-expanded", "false");
-    }
+  const menu = (open) => {
+    $("nav").classList.toggle("open", open);
+    $("#menu").setAttribute("aria-expanded", open);
+  };
+  const isOpen = () => $("nav").classList.contains("open");
+  $("#menu").onclick = () => menu(!isOpen());
+  // A choice, a tap beside the menu and Escape close it
+  document.addEventListener("click", (e) => {
+    if (isOpen() && !e.target.closest("#menu") && (e.target.closest("a") || !e.target.closest("nav"))) menu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !isOpen()) return;
+    menu(false);
+    $("#menu").focus();
   });
   $("#lang").onclick = (e) => {
     e.preventDefault();

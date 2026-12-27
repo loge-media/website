@@ -8,8 +8,24 @@ const faq = [
         top: true,
         q: t("Welche Filme sind enthalten?", "Which films are included?"),
         a: t(
-          "Loge liefert keine Filme oder Quellen mit. Du wählst eigene Medien und Dienste, für die du die nötigen Rechte hast. Alle Titel auf dieser Website sind erfunden.",
-          "Loge includes no films or sources. Choose your own media and services you have permission to use. Every title on this website is fictional.",
+          `Keine. Loge enthält keine Filme und hostet keine. Es arbeitet mit den Dateien, die du hast. Welche Konten und Quellen du verwendest, entscheidest du, und für die Rechte an dem, was du schaust, bist du verantwortlich.</p><p>Titel und Plakate, die Loge dir vorschlägt, kommen aus <a href="${url("faq", "catalogue")}">Filmkatalogen im Netz</a>. Alle Titel auf dieser Website sind erfunden.`,
+          `None. Loge contains no films and hosts none. It works with the files you have. Which accounts and sources you use is up to you, and so are the rights to what you watch.</p><p>The titles and posters Loge suggests come from <a href="${url("faq", "catalogue")}">film catalogues on the internet</a>. Every title on this website is fictional.`,
+        ),
+      },
+      {
+        id: "catalogue",
+        q: t("Was holt Loge von selbst aus dem Netz?", "What does Loge fetch from the internet by itself?"),
+        a: t(
+          "Angaben zu Filmen und Serien: Titel, Beschreibungen und Plakate. Sie kommen aus öffentlichen Katalogen wie TMDB, für deine eigenen Dateien und für die Vorschläge auf der Startseite des Loge-Players. Dort stehen darum auch beliebte Filme, die du nicht hast. Loge enthält sie nicht, es zeigt nur, dass es sie gibt.</p><p>Bei den Vorschlägen fragt Loge nach einer Liste, einem Genre oder einer Titelnummer. Deinen Verlauf schickt es nicht mit. Suchst du im Loge-Player nach einem neuen Titel, geht auch dein Suchwort dorthin. Dazu kommen bei der Einrichtung die Programme selbst, einmal am Tag die Suche nach einer neuen Version und, falls du eines hast, die Prüfung deines Debrid-Kontos.",
+          "Details about films and series: titles, descriptions and posters. They come from public catalogues such as TMDB, for your own files and for the suggestions on the Loge player's start page. That is why you also see popular films there that you do not have. Loge does not contain them, it only shows that they exist.</p><p>For the suggestions, Loge asks for a list, a genre or a title number. It does not send your watch history. If you search for a new title in the Loge player, your search word goes there too. It also fetches the programs themselves during setup, looks for a new version once a day and, if you have one, checks your debrid account.",
+        ),
+      },
+      {
+        id: "own",
+        q: t("Geht Loge auch nur mit eigenen Dateien?", "Can I use only my own files?"),
+        a: t(
+          "Mit Loge Server ja. Wähle in der Einrichtung <b>Download only</b> und später bei <b>Sources</b> die Antwort <b>Only my own files for now</b>. Loge lädt dann keine Filme herunter, du brauchst kein Konto und legst deine Dateien in die Ordner „Movies“ und „TV“. Loge Desktop spielt keine eigenen Dateien ab.",
+          "With Loge Server, yes. During setup, choose <b>Download only</b> and later, under <b>Sources</b>, answer <b>Only my own files for now</b>. Loge then downloads no films, you need no account, and you put your files into the folders “Movies” and “TV”. Loge Desktop does not play files of your own.",
         ),
       },
       {
@@ -25,8 +41,8 @@ const faq = [
         id: "services",
         q: t("Welche Debrid-Dienste gehen?", "Which debrid services work?"),
         a: t(
-          "Unterstützt werden AllDebrid, Debrid-Link, Premiumize, Real-Debrid und TorBox. Du brauchst ein bezahltes Konto und dessen API-Schlüssel. Das ist ein langes Passwort für Programme, das du in deinem Konto beim Dienst findest. Loge prüft den Schlüssel beim Einrichten und speichert ihn nur auf deinem Gerät.",
-          "AllDebrid, Debrid-Link, Premiumize, Real-Debrid and TorBox are supported. You need a paid account and its API key, a long password for programs that you find in your account with the service. Loge checks the key during setup and stores it only on your own machine.",
+          "Unterstützt werden AllDebrid, Debrid-Link, Premiumize, Real-Debrid und TorBox. Du brauchst ein bezahltes Konto und dessen API-Schlüssel. Das ist ein langes Passwort für Programme, das du in deinem Konto beim Dienst findest. Loge speichert ihn nur auf deinem Gerät, prüft ihn beim Einrichten und danach einmal am Tag und warnt dich, bevor das Konto abläuft.",
+          "AllDebrid, Debrid-Link, Premiumize, Real-Debrid and TorBox are supported. You need a paid account and its API key, a long password for programs that you find in your account with the service. Loge stores it only on your own machine, checks it during setup and then once a day, and warns you before the account runs out.",
         ),
       },
       {
@@ -63,8 +79,8 @@ const faq = [
         id: "profiles",
         q: t("Können wir zu mehreren schauen?", "Can several people use it?"),
         a: t(
-          "Mit Server bekommt jede Person ein eigenes Profil und wählt es im Loge-Player per Kachel aus. Eine PIN ist optional. Profile ohne Passwort oder mit kurzer PIN funktionieren nur zu Hause, für unterwegs braucht es mindestens 8 Zeichen. Desktop hat keine Profile.",
-          "With Server, everyone gets their own profile and picks it from the tiles in the Loge player. A PIN is optional. Profiles with no password or a short PIN only work at home. Watching away from home needs at least 8 characters. Desktop has no profiles.",
+          "Mit Server bekommt jede Person ein eigenes Profil mit eigenem Verlauf. In der Jellyfin-App meldet sie sich mit einem Code an, im Loge-Player (Vorschau) wählt sie ihr Profil per Kachel. Eine PIN ist optional. Profile ohne Passwort oder mit kurzer PIN funktionieren nur zu Hause, für unterwegs braucht es mindestens 8 Zeichen. Desktop hat keine Profile.",
+          "With Server, everyone gets their own profile and history. In the Jellyfin app they sign in with a code, in the Loge player (preview) they pick their profile from the tiles. A PIN is optional. Profiles with no password or a short PIN only work at home. Watching away from home needs at least 8 characters. Desktop has no profiles.",
         ),
       },
       {
@@ -108,16 +124,16 @@ const faq = [
         id: "updates",
         q: t("Wie bekomme ich Updates?", "How do I get updates?"),
         a: t(
-          "Bisher gibt es keine nummerierten Versionen. Server ist aber darauf vorbereitet: Es sucht einmal am Tag nach einer neuen Version, und du startest das Update im Panel. Desktop hat keine automatischen Updates. Als Tester installierst du das neue Paket über das alte, deine Einstellungen bleiben.",
-          "There are no numbered versions so far. Server is prepared for them: it checks for a new version once a day, and you start the update in the panel. Desktop has no automatic updates. As a tester, you install the new package over the old one, and your settings stay.",
+          `Bisher gibt es keine veröffentlichten Versionen. Das Docker-Image entspricht immer dem neuesten Entwicklungsstand, und du holst es selbst. Die Befehle stehen in der <a href="${url("guide-server", "daily")}">Server-Anleitung</a>. Ab der ersten Version meldet Loge neue im Panel unter <b>Updates</b>. Für Desktop gibt es noch keinen Download.`,
+          `There are no releases so far. The Docker image is always the newest state of development, and you fetch it yourself. The <a href="${url("guide-server", "daily")}">Server guide</a> has the commands. From the first release on, Loge announces new ones in the panel under <b>Updates</b>. Desktop has no download yet.`,
         ),
       },
       {
         id: "language",
         q: t("Gibt es Loge auf Deutsch?", "Which languages does Loge speak?"),
         a: t(
-          "Der Loge-Player ist auf Deutsch und Englisch verfügbar, die Einrichtung vorerst nur auf Englisch. Die Sprache von Ton, Titeln und Beschreibungen wählst du selbst.",
-          "The Loge player is available in English and German, setup is in English only for now. You choose the language of audio, titles and descriptions yourself.",
+          "Der Loge-Player spricht Deutsch und Englisch. Das Panel, also Einrichtung und Einstellungen, gibt es vorerst nur auf Englisch. Die Sprache von Ton, Titeln und Beschreibungen wählst du selbst.",
+          "The Loge player speaks English and German. The panel, that is setup and settings, is in English only for now. You choose the language of audio, titles and descriptions yourself.",
         ),
       },
     ],
@@ -130,24 +146,32 @@ const faq = [
         top: true,
         q: t("Kann ich Loge schon herunterladen?", "Can I download Loge yet?"),
         a: t(
-          `Server ja, Desktop noch nicht. Das Docker-Image von Loge Server ist öffentlich, und die <a href="${url("guide-server")}">Server-Anleitung</a> zeigt dir den Start. Es ist ein früher Stand ohne nummerierte Versionen. Für Loge Desktop gibt es noch keinen öffentlichen Installer und keinen Termin. Den Code findest du <a href="${REPO}">auf GitHub</a>.`,
-          `Server yes, Desktop not yet. The Docker image of Loge Server is public, and the <a href="${url("guide-server")}">Server guide</a> shows you how to start it. It is an early build with no numbered versions. Loge Desktop has no public installer and no date yet. The code is <a href="${REPO}">on GitHub</a>.`,
+          `Server ja, Desktop noch nicht. Das Docker-Image von Loge Server ist öffentlich, und die <a href="${url("guide-server")}">Server-Anleitung</a> zeigt dir den Start. Es ist ein früher Stand, veröffentlichte Versionen gibt es noch nicht. Für Loge Desktop gibt es noch keinen Installer und keinen Termin. Den Code findest du <a href="${REPO}">auf GitHub</a>.`,
+          `Server yes, Desktop not yet. The Docker image of Loge Server is public, and the <a href="${url("guide-server")}">Server guide</a> shows you how to start it. It is an early build, and there are no releases yet. Loge Desktop has no installer and no date yet. The code is <a href="${REPO}">on GitHub</a>.`,
         ),
       },
       {
         id: "code",
         q: t("Wo finde ich den Quellcode?", "Where can I find the source code?"),
         a: t(
-          `Auf <a href="${REPO}">github.com/loge-media/loge</a>. Dort kannst du den Code lesen und Fehler melden. Er steht unter der Lizenz AGPL-3.0. Fertige Pakete für Desktop findest du dort noch nicht.`,
-          `On <a href="${REPO}">github.com/loge-media/loge</a>. You can read the code and report bugs there. It is licensed under AGPL-3.0. There are no ready-made Desktop packages there yet.`,
+          `Auf <a href="${REPO}">github.com/loge-media/loge</a>. Er steht unter der Lizenz AGPL-3.0. Fertige Pakete für Desktop findest du dort noch nicht. Der Code dieser Website liegt in einem <a href="${SITE}">eigenen Repository</a>.`,
+          `On <a href="${REPO}">github.com/loge-media/loge</a>. It is licensed under AGPL-3.0. There are no ready-made Desktop packages there yet. The code of this website is in a <a href="${SITE}">repository of its own</a>.`,
+        ),
+      },
+      {
+        id: "contact",
+        q: t("Wie melde ich einen Fehler oder eine Sicherheitslücke?", "How do I report a bug or a security problem?"),
+        a: t(
+          `Fehler und Ideen meldest du <a href="${REPO}/issues/new/choose">öffentlich auf GitHub</a>. Eine Sicherheitslücke, auch auf dieser Website, meldest du bitte nicht dort, sondern <a href="${REPORT}">vertraulich über GitHub</a>. Diese Meldung sehen nur du und die Leute, die Loge pflegen. Für beides brauchst du ein GitHub-Konto.`,
+          `Report bugs and ideas <a href="${REPO}/issues/new/choose">publicly on GitHub</a>. Please do not report a security problem there, also not one of this website, but <a href="${REPORT}">privately through GitHub</a>. Only you and the people who maintain Loge see that report. Both need a GitHub account.`,
         ),
       },
       {
         id: "systems",
         q: t("Auf welchen Systemen läuft Loge?", "Which systems does Loge run on?"),
         a: t(
-          "Desktop läuft als Prototyp auf Macs mit Apple Silicon (ab macOS 13.5), unter Windows 11 (x64) und auf Linux x64 (Debian 12, Ubuntu 22.04 oder neuer). Server braucht einen x64-Rechner mit Docker. Für Macs mit Intel-Prozessor gibt es kein Desktop-Paket.",
-          "Desktop runs as a prototype on Apple Silicon Macs (macOS 13.5 or later), Windows 11 (x64) and Linux x64 (Debian 12, Ubuntu 22.04 or later). Server needs an x64 machine with Docker. There is no desktop package for Intel Macs.",
+          "Desktop läuft als Prototyp auf Macs mit Apple Silicon (ab macOS 13.5), unter Windows 10 und 11 (x64, ausprobiert nur mit 11) und auf Linux x64 (Debian 12, Ubuntu 22.04 oder neuer). Server braucht einen Rechner mit Intel- oder AMD-Prozessor und Docker. Ein Image für ARM, etwa für den Raspberry Pi, gibt es noch nicht. Für Macs mit Intel-Prozessor gibt es kein Desktop-Paket.",
+          "Desktop runs as a prototype on Apple Silicon Macs (macOS 13.5 or later), Windows 10 and 11 (x64, tried on 11 only) and Linux x64 (Debian 12, Ubuntu 22.04 or later). Server needs a computer with an Intel or AMD processor and Docker. There is no image for ARM yet, for example for a Raspberry Pi. There is no desktop package for Intel Macs.",
         ),
       },
     ],

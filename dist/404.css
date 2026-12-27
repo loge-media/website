@@ -1,0 +1,33 @@
+/* The page for wrong addresses */
+.lost {
+  text-align: center;
+  padding: clamp(56px, 9vh, 120px) 6% 0;
+}
+.lost svg.seats {
+  width: min(620px, 100%);
+  height: auto;
+  margin-bottom: 36px;
+}
+.seats .beam {
+  fill: url(#beam);
+}
+.seats .seat {
+  fill: light-dark(#d9d9dc, #2b2c31);
+}
+.seats .free {
+  fill: light-dark(#f8f8f8, #101113);
+  stroke: light-dark(#141416, #fafafa);
+  stroke-width: 2.5;
+}
+.lost h1 {
+  font-size: clamp(38px, 6vw, 84px);
+  text-wrap: balance;
+}
+.lost p {
+  max-width: 500px;
+  margin: 20px auto 30px;
+  text-wrap: balance;
+}
+.lost .actions {
+  flex-wrap: wrap;
+}
