@@ -3,7 +3,9 @@
 const asked = new URLSearchParams(location.search).get("lang"),
   // Without ?lang= the browser's language counts: German, or else English
   preferred = /^de\b/i.test(navigator.language) ? "de" : "en",
-  lang = asked === "de" || asked === "en" ? asked : preferred,
+  // A page with a twin has one language, and its twin has the other
+  twin = document.documentElement.dataset.twin,
+  lang = twin ? document.documentElement.lang : asked === "de" || asked === "en" ? asked : preferred,
   en = lang === "en",
   t = (a, b) => (en ? b : a);
 document.documentElement.lang = lang;
@@ -48,8 +50,8 @@ const logo = '<img src="icon.svg" alt="">Loge',
     [url("guide-server"), guides, page.startsWith("guide")],
     [url("faq"), "FAQ", page === "faq"],
   ];
-const header = `<header><div class="bar">${brand}<nav>${nav.map(([href, l, on]) => `<a href="${href}"${on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav><div class="tools"><label class="theme"><span></span><select id="theme" aria-label="${t("Darstellung", "Appearance")}"><option value="system">System</option><option value="light">${t("Hell", "Light")}</option><option value="dark">${t("Dunkel", "Dark")}</option></select></label><a id="lang" href="?lang=${en ? "de" : "en"}" hreflang="${en ? "de" : "en"}">${icon("globe")}${en ? "DE" : "EN"}<span class="sr" lang="${en ? "de" : "en"}">: ${en ? "Deutsch" : "English"}</span></a><a class="pill" href="${start("status")}">${avail}</a><button id="menu" aria-label="${t("Menü", "Menu")}" aria-expanded="false">${icon("menu")}</button></div></div></header>`,
-  footer = `<footer>${brand}<span class="links"><a href="${url("guide-server")}">Loge Server</a><a href="${url("guide-desktop")}">Loge Desktop</a><a href="${url("faq")}">FAQ</a><a href="${url("faq", "contact")}">${t("Fehler oder Lücke melden", "Report a problem")}</a><a href="${REPO}">GitHub</a></span><a href="AGPL-3.0.txt">AGPL-3.0</a></footer>`;
+const header = `<header><div class="bar">${brand}<nav>${nav.map(([href, l, on]) => `<a href="${href}"${on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav><div class="tools"><label class="theme"><span></span><select id="theme" aria-label="${t("Darstellung", "Appearance")}"><option value="system">System</option><option value="light">${t("Hell", "Light")}</option><option value="dark">${t("Dunkel", "Dark")}</option></select></label><a id="lang" href="${twin ? twin + (local ? ".html" : "") : "?lang=" + (en ? "de" : "en")}" hreflang="${en ? "de" : "en"}">${icon("globe")}${en ? "DE" : "EN"}<span class="sr" lang="${en ? "de" : "en"}">: ${en ? "Deutsch" : "English"}</span></a><a class="pill" href="${start("status")}">${avail}</a><button id="menu" aria-label="${t("Menü", "Menu")}" aria-expanded="false">${icon("menu")}</button></div></div></header>`,
+  footer = `<footer>${brand}<span class="links"><a href="${url("guide-server")}">Loge Server</a><a href="${url("guide-desktop")}">Loge Desktop</a><a href="${url("faq")}">FAQ</a><a href="${url("faq", "contact")}">${t("Fehler oder Lücke melden", "Report a problem")}</a><a href="${REPO}">GitHub</a><a href="${url("impressum")}">${t("Impressum", "Imprint")}</a></span><a href="AGPL-3.0.txt">AGPL-3.0</a></footer>`;
 const $ = (s) => document.querySelector(s),
   all = (s) => document.querySelectorAll(s);
 /** After the page is in place: menu, language and appearance. */
