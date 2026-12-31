@@ -3,5 +3,5 @@ $("main").insertAdjacentHTML("beforebegin", header);
 $("main").insertAdjacentHTML("afterend", footer);
 // Opened as files, the pages need their names
 if (local)
-  all("main a[hreflang]").forEach((a) => (a.href = a.getAttribute("href") + ".html"));
+  all("main a[hreflang]").forEach((a) => (a.href = a.getAttribute("href").replace(/^[^?#]+/, "$&.html")));
 wire();
