@@ -254,6 +254,29 @@ code {
 .legal dd {
   overflow-wrap: anywhere;
 }
+/* The imprint: little text, so it stands in a card and the footer stays at the bottom */
+.legal:has(.card) {
+  min-height: calc(100vh - 360px);
+}
+.card {
+  margin: 34px 0 0;
+  padding: 10px 22px;
+  border-radius: 18px;
+  background: light-dark(white, #1c1d21);
+}
+.card div {
+  padding: 20px 0;
+  font-size: 17px;
+}
+.card div:first-child {
+  border: 0;
+}
+.card dd {
+  color: inherit;
+}
+.card + .further {
+  margin-top: 14px;
+}
 @media (max-width: 850px) {
   .docs {
     display: block;
