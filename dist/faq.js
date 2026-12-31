@@ -24,8 +24,8 @@ const faq = [
         id: "own",
         q: t("Geht Loge auch nur mit eigenen Dateien?", "Can I use only my own files?"),
         a: t(
-          "Mit Loge Server ja. Wähle in der Einrichtung <b>Download only</b> und später bei <b>Sources</b> die Antwort <b>Only my own files for now</b>. Loge lädt dann keine Filme herunter, du brauchst kein Konto und legst deine Dateien in die Ordner „Movies“ und „TV“. Loge Desktop spielt keine eigenen Dateien ab.",
-          "With Loge Server, yes. During setup, choose <b>Download only</b> and later, under <b>Sources</b>, answer <b>Only my own files for now</b>. Loge then downloads no films, you need no account, and you put your files into the folders “Movies” and “TV”. Loge Desktop does not play files of your own.",
+          "Mit Loge Server ja. Wähle in der Einrichtung <b>Download only</b> und später bei <b>Sources</b> die Antwort <b>No debrid account</b>. Hake dort keine Quelle an und klicke auf <b>Continue without a source</b>. Loge lädt dann keine Filme herunter, du brauchst kein Konto und legst deine Dateien in die Ordner „Movies“ und „TV“. Loge Desktop spielt keine eigenen Dateien ab.",
+          "With Loge Server, yes. During setup, choose <b>Download only</b> and later, under <b>Sources</b>, answer <b>No debrid account</b>. Tick no source there and click <b>Continue without a source</b>. Loge then downloads no films, you need no account, and you put your files into the folders “Movies” and “TV”. Loge Desktop does not play files of your own.",
         ),
       },
       {

@@ -127,7 +127,7 @@ const desktopGuide = {
     },
     {
       id: "sources",
-      title: t("Debrid-Konto verbinden", "Connect your debrid account"),
+      title: t("Debrid-Konto und Quellen", "Debrid account and sources"),
       body:
         p(
           "Wähle <b>A debrid account I already have</b>, dann deinen Dienst, und füge den API-Schlüssel ein. Hast du noch kein Konto, führt dich <b>A new debrid account</b> Schritt für Schritt hin. Mit <b>Check key</b> fragt Loge beim Dienst nach, ob der Schlüssel gültig und das Konto bezahlt ist.",
@@ -139,6 +139,10 @@ const desktopGuide = {
           t("Loge fragt nach dem Debrid-Konto", "Loge asks for your debrid account"),
         ) +
         p(
+          "Unter <b>Your sources</b> ist nichts vorausgewählt. Hake an, was du verwenden willst, oder geh mit <b>Continue without a source</b> ohne Quelle weiter. Quellen kannst du später unter <b>Sources</b> ergänzen. Ohne Quelle spielt Loge Desktop noch nichts ab.",
+          "Under <b>Your sources</b>, nothing is picked in advance. Tick what you want to use, or go on without a source with <b>Continue without a source</b>. You can add sources later under <b>Sources</b>. Without a source, Loge Desktop does not play anything yet.",
+        ) +
+        p(
           "Klicke danach auf <b>Continue and set up</b>. Loge richtet alles ein, das dauert ein bis zwei Minuten. Mit Anime dauert das erste Mal länger.",
           "Then click <b>Continue and set up</b>. Loge sets everything up, which takes a minute or two. With anime, the first time takes longer.",
         ),
@@ -147,8 +151,8 @@ const desktopGuide = {
       id: "test",
       title: t("Testen und losschauen", "Test and start watching"),
       body: p(
-        "<b>Final test</b> prüft alle Dienste und spielt zur Probe einen gemeinfreien Film ab. Ist alles grün, klicke auf <b>Finish</b> und oben auf <b>Watch</b>. Ab dann öffnet Loge direkt den Player.",
-        "<b>Final test</b> checks every service and plays a public-domain film as a trial. When everything is green, click <b>Finish</b>, then <b>Watch</b> at the top. From now on, Loge opens straight into the player.",
+        "<b>Final test</b> prüft alle Dienste und spielt zur Probe einen gemeinfreien Film ab. Ohne Quelle entfällt der Film. Ist alles grün, klicke auf <b>Finish</b>. Ab dann öffnet Loge direkt den Player.",
+        "<b>Final test</b> checks every service and plays a public-domain film as a trial. Without a source, the film is left out. When everything is green, click <b>Finish</b>. From now on, Loge opens straight into the player.",
       ),
     },
     {
@@ -192,8 +196,8 @@ const desktopGuide = {
         [
           t("Kaum etwas läuft", "Hardly anything plays"),
           t(
-            "Öffne <b>Sources</b> und prüfe, ob dein Debrid-Konto dort eingetragen ist.",
-            "Open <b>Sources</b> and check that your debrid account is entered there.",
+            "Öffne <b>Sources</b> und prüfe, ob dein Debrid-Konto eingetragen und mindestens eine Quelle angehakt ist.",
+            "Open <b>Sources</b> and check that your debrid account is entered and at least one source is ticked.",
           ),
         ],
       ),
@@ -345,10 +349,10 @@ const serverGuide = {
           t("Loge fragt nach Inhalten und der Art zu schauen", "Loge asks what and how you want to watch"),
         ) +
         p(
-          "Bei <b>Quality</b> passt <b>1080p, sensible sizes</b> für die meisten. Darunter stehen die <b>Extras</b>, zum Beispiel Wünsche und Untertitel. Den Loge-Player aus der Demo bekommst du nur, wenn du hier <b>Player</b> ankreuzt. Er ist noch eine Vorschau und deshalb zuerst ausgeschaltet.",
-          "Under <b>Quality</b>, <b>1080p, sensible sizes</b> suits most people. Below it are the <b>Extras</b>, such as requests and subtitles. You only get the Loge player from the demo if you tick <b>Player</b> here. It is still a preview, so it is off at first.",
+          "Bei <b>Quality</b> passt <b>1080p, sensible sizes</b> für die meisten. Darunter stehen die <b>Extras</b>, zum Beispiel Wünsche und Untertitel. Der Loge-Player aus der Demo ist noch eine Vorschau. In einer neuen Installation ist <b>Player</b> schon angekreuzt, eine bestehende bleibt, wie sie ist. Dort schaltest du ihn unter <b>Settings → What for</b> ein und klickst danach auf <b>Apply</b>.",
+          "Under <b>Quality</b>, <b>1080p, sensible sizes</b> suits most people. Below it are the <b>Extras</b>, such as requests and subtitles. The Loge player from the demo is still a preview. In a new installation, <b>Player</b> is already ticked. An existing one stays as it is: there, switch it on under <b>Settings → What for</b> and then press <b>Apply</b>.",
         ) +
-        shot("guide-server-extras", 580, t("Die Extras, Player ist nicht angekreuzt", "The extras, with Player not ticked")),
+        shot("guide-server-extras", 580, t("Die Extras, auch Player ist angekreuzt", "The extras, with Player ticked as well")),
     },
     {
       id: "storage",
@@ -403,7 +407,7 @@ const serverGuide = {
         p(
           "Gib jeder Person ein Profil mit eigenem Verlauf und eigener Liste. PINs und Passwörter setzt du nach der Einrichtung unter <b>Settings → Profiles</b>. Für unterwegs braucht ein Profil mindestens 8 Zeichen.",
           "Give everyone a profile with their own history and list. You set PINs and passwords after setup under <b>Settings → Profiles</b>. To watch away from home, a profile needs at least 8 characters.",
-        ) + shot("guide-server-profiles", 656, t("Profile anlegen in Loge", "Adding profiles in Loge")),
+        ) + shot("guide-server-profiles", 1073, t("Profile anlegen in Loge", "Adding profiles in Loge")),
     },
     {
       id: "install",
@@ -420,16 +424,20 @@ const serverGuide = {
     },
     {
       id: "sources",
-      title: t("Debrid-Konto verbinden", "Connect your debrid account"),
+      title: t("Debrid-Konto und Quellen", "Debrid account and sources"),
       body:
         p(
-          "Wähle <b>A debrid account I already have</b>, dann deinen Dienst, und füge den API-Schlüssel aus deinem Konto ein. Hast du noch kein Konto, führt dich <b>A new debrid account</b> Schritt für Schritt hin. <b>Check key</b> prüft den Schlüssel, <b>Continue and set up</b> richtet alles ein.",
-          "Choose <b>A debrid account I already have</b>, pick your service and paste the API key from your account. If you have no account yet, <b>A new debrid account</b> takes you there step by step. <b>Check key</b> checks the key, and <b>Continue and set up</b> does the rest.",
+          "Wähle <b>A debrid account I already have</b>, dann deinen Dienst, und füge den API-Schlüssel aus deinem Konto ein. Hast du noch kein Konto, führt dich <b>A new debrid account</b> Schritt für Schritt hin. <b>Check key</b> prüft den Schlüssel.",
+          "Choose <b>A debrid account I already have</b>, pick your service and paste the API key from your account. If you have no account yet, <b>A new debrid account</b> takes you there step by step. <b>Check key</b> checks the key.",
         ) +
         shot("guide-server-sources", 928, t("Loge fragt nach dem Debrid-Konto", "Loge asks for your debrid account")) +
         p(
-          `Ohne Debrid wählst du <b>No debrid account</b>. Loge lädt dann über deine eigene Internetleitung herunter. Was das bedeutet, steht in den <a href="${url("faq", "without")}">FAQ</a>. Es geht auch <a href="${url("faq", "own")}">nur mit eigenen Dateien</a>.`,
-          `Without one, choose <b>No debrid account</b>. Loge then downloads over your own internet connection. The <a href="${url("faq", "without")}">FAQ</a> explains what that means. You can also use <a href="${url("faq", "own")}">only your own files</a>.`,
+          `Ohne Debrid wählst du <b>No debrid account</b>. Downloads laufen dann über deine eigene Internetleitung. Was das bedeutet, steht in den <a href="${url("faq", "without")}">FAQ</a>. Es geht auch <a href="${url("faq", "own")}">nur mit eigenen Dateien</a>.`,
+          `Without one, choose <b>No debrid account</b>. Downloads then run over your own internet connection. The <a href="${url("faq", "without")}">FAQ</a> explains what that means. You can also use <a href="${url("faq", "own")}">only your own files</a>.`,
+        ) +
+        p(
+          "Unter <b>Your sources</b> ist nichts vorausgewählt. Hake an, was du verwenden willst, oder geh mit <b>Continue without a source</b> ohne Quelle weiter. Quellen kannst du später unter <b>Sources</b> ergänzen. Mit Quelle richtet <b>Continue and set up</b> alles ein.",
+          "Under <b>Your sources</b>, nothing is picked in advance. Tick what you want to use, or go on without a source with <b>Continue without a source</b>. You can add sources later under <b>Sources</b>. With a source, <b>Continue and set up</b> does the rest.",
         ),
     },
     {
@@ -437,8 +445,8 @@ const serverGuide = {
       title: t("Testen und Fernseher verbinden", "Test and connect your TV"),
       body:
         p(
-          "<b>Final test</b> prüft alle Dienste und spielt beim Streaming zur Probe einen gemeinfreien Film ab. Ist alles grün, klicke auf <b>Finish</b>. So kommt Loge auf den Fernseher:",
-          "<b>Final test</b> checks every service and, with streaming, plays a public-domain film as a trial. When everything is green, click <b>Finish</b>. To get Loge on your TV:",
+          "<b>Final test</b> prüft alle Dienste und spielt beim Streaming zur Probe einen gemeinfreien Film ab. Ohne Quelle entfällt der Film. Ist alles grün, klicke auf <b>Finish</b>. So kommt Loge auf den Fernseher:",
+          "<b>Final test</b> checks every service and, with streaming, plays a public-domain film as a trial. Without a source, the film is left out. When everything is green, click <b>Finish</b>. To get Loge on your TV:",
         ) +
         `<ol>${[
           [
@@ -461,8 +469,8 @@ const serverGuide = {
           .map(([de, eng]) => `<li>${t(de, eng)}</li>`)
           .join("")}</ol>` +
         p(
-          `Den Loge-Player öffnest du im Browser unter <code>http://${ADDRESS}:8090</code>, wenn du ihn in Schritt 3 eingeschaltet hast.`,
-          `Open the Loge player in a browser at <code>http://${ADDRESS}:8090</code>, if you switched it on in step 3.`,
+          `Den Loge-Player öffnest du im Browser unter <code>http://${ADDRESS}:8090</code>, wenn <b>Player</b> in Schritt 3 angekreuzt war.`,
+          `Open the Loge player in a browser at <code>http://${ADDRESS}:8090</code>, if <b>Player</b> was ticked in step 3.`,
         ),
     },
     {
