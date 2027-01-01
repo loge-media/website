@@ -15,16 +15,97 @@ const ENGLISH = [
   "Button and page names are written here exactly as you see them in Loge.",
 ];
 
+// The Desktop packages of the release in release.js: a button for each one that exists, and what the system says about it
+const SYSTEMS = [
+  [
+    "macos-arm64",
+    t("Mac mit Apple Silicon", "Mac with Apple Silicon"),
+    t("Für Mac laden", "Download for Mac"),
+    t(
+      "Öffne die .dmg-Datei und zieh Loge in den Ordner „Programme“.",
+      "Open the .dmg file and drag Loge to Applications.",
+    ),
+    t(
+      "Die App ist signiert und von Apple beglaubigt. Beim ersten Start fragt macOS einmal nach, klicke auf „Öffnen“.",
+      "The app is signed and notarised by Apple. macOS asks once when you first open it: click “Open”.",
+    ),
+    t(
+      "Die App ist nicht von Apple beglaubigt, darum blockiert macOS sie beim ersten Start. Öffne dann Systemeinstellungen → Datenschutz &amp; Sicherheit und klicke auf „Dennoch öffnen“.",
+      "The app is not notarised by Apple, so macOS blocks it on first launch. Go to System Settings → Privacy &amp; Security and click “Open Anyway”.",
+    ),
+  ],
+  [
+    "windows-x64",
+    "Windows",
+    t("Für Windows laden", "Download for Windows"),
+    t(
+      "Starte die Setup-Datei. Administratorrechte brauchst du nicht.",
+      "Run the setup file. You do not need administrator rights.",
+    ),
+    "",
+    t(
+      "Die Datei ist nicht signiert, darum meldet Windows „Der Computer wurde durch Windows geschützt“. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
+      "The file is not signed, so Windows says “Windows protected your PC”. Click “More info”, then “Run anyway”.",
+    ),
+  ],
+  [
+    "linux-x64",
+    "Linux",
+    t("Für Linux laden", "Download for Linux"),
+    t(
+      "Öffne das .deb-Paket mit einem Doppelklick, installiere es und starte Loge aus dem Anwendungsmenü. Die Einrichtung öffnet sich im Browser.",
+      "Double-click the .deb package, install it and start Loge from the applications menu. Setup opens in your browser.",
+    ),
+    "",
+    "",
+  ],
+];
+const RELEASE_PAGE = `${REPO}/releases/tag/v${RELEASE.version}`;
+const downloads = () => {
+  const found = SYSTEMS.filter(([id]) => RELEASE.packages?.[id]);
+  return (
+    (RELEASE.packages
+      ? ""
+      : tip(
+          `<b>Noch nicht veröffentlicht:</b> Die Testversion ${RELEASE.version} kannst du noch nicht laden.`,
+          `<b>Not published yet:</b> You cannot download the test version ${RELEASE.version} yet.`,
+        )) +
+    facts(
+      ...SYSTEMS.map(([id, name, label, how, signed, unsigned]) => {
+        const file = RELEASE.packages?.[id];
+        if (!file)
+          return [
+            name,
+            RELEASE.packages
+              ? t("In dieser Testversion gibt es dafür kein Paket.", "This test version has no package for it.")
+              : t("Noch kein Download.", "No download yet."),
+          ];
+        return [
+          name,
+          `<p class="get"><a class="pill" href="${file.url}">${label}</a> <span>${Math.round(file.size / 1e6)} MB</span></p>${how} ${file.signed ? signed : unsigned}`,
+        ];
+      }),
+    ) +
+    (found.length
+      ? p(
+          `Lade Loge nur hier oder von der <a href="${RELEASE_PAGE}">Release-Seite auf GitHub</a>. Dort steht auch, was neu ist. Mit den Prüfsummen (SHA-256) kannst du kontrollieren, ob eine Datei unverändert angekommen ist:`,
+          `Only download Loge here or from the <a href="${RELEASE_PAGE}">release page on GitHub</a>, which also says what is new. With the checksums (SHA-256) you can check that a file arrived unchanged:`,
+        ) +
+        `<ul class="sums">${found.map(([id, name]) => `<li>${name}: <code>${RELEASE.packages[id].sha256}</code></li>`).join("")}</ul>`
+      : "")
+  );
+};
+
 const desktopGuide = {
   title: t("Loge Desktop einrichten", "Set up Loge Desktop"),
   lead: t(
-    "Vom Paket bis zum ersten Film. Für dich allein an einem Rechner, ohne Docker und ohne Terminal.",
-    "From the package to your first film. For one person on one computer, with no Docker and no terminal.",
+    "Vom Download bis zum ersten Film. Für dich allein an einem Rechner, ohne Docker und ohne Terminal.",
+    "From the download to your first film. For one person on one computer, with no Docker and no terminal.",
   ),
   intro:
     tip(
-      `<b>Noch kein Download:</b> Loge Desktop ist ein Prototyp. Diese Anleitung zeigt dir, was dich erwartet. Das Paket kannst du bisher nur <a href="${DOCS}desktop.md#packaging">selbst bauen</a>. Heute benutzen kannst du <a href="${url("guide-server")}">Loge Server</a>.`,
-      `<b>No download yet:</b> Loge Desktop is a prototype. This guide shows you what to expect. So far you can only <a href="${DOCS}desktop.md#packaging">build the package yourself</a>. What you can use today is <a href="${url("guide-server")}">Loge Server</a>.`,
+      `<b>Testversion:</b> Loge Desktop ${RELEASE.version} ist zum Ausprobieren gedacht, eine fertige Version gibt es noch nicht. Rechne mit Fehlern und <a href="${url("faq", "contact")}">melde sie uns</a>.`,
+      `<b>Test version:</b> Loge Desktop ${RELEASE.version} is for trying out, there is no finished release yet. Expect bugs, and please <a href="${url("faq", "contact")}">report them</a>.`,
     ) + p(...ENGLISH),
   steps: [
     {
@@ -70,35 +151,8 @@ const desktopGuide = {
     },
     {
       id: "install",
-      title: t("Loge installieren", "Install Loge"),
-      body:
-        facts(
-          [
-            "Mac",
-            t(
-              "Öffne die .dmg-Datei und zieh Loge in den Ordner „Programme“. Beim ersten Start blockiert macOS die App. Öffne dann Systemeinstellungen → Datenschutz &amp; Sicherheit und klicke auf „Dennoch öffnen“.",
-              "Open the .dmg file and drag Loge to Applications. macOS blocks the app on first launch. Go to System Settings → Privacy &amp; Security and click “Open Anyway”.",
-            ),
-          ],
-          [
-            "Windows",
-            t(
-              "Starte die Setup-Datei. Windows warnt vor einer unbekannten App: Klicke auf „Weitere Informationen“ und dann „Trotzdem ausführen“. Administratorrechte brauchst du nicht.",
-              "Run the setup file. Windows warns about an unrecognised app: click “More info”, then “Run anyway”. You do not need administrator rights.",
-            ),
-          ],
-          [
-            "Linux",
-            t(
-              "Öffne das .deb-Paket mit einem Doppelklick, installiere es und starte Loge aus dem Anwendungsmenü. Die Einrichtung öffnet sich im Browser.",
-              "Double-click the .deb package, install it and start Loge from the applications menu. Setup opens in your browser.",
-            ),
-          ],
-        ) +
-        tip(
-          "Die Warnungen erscheinen, weil die Pakete noch nicht bei Apple und Microsoft signiert sind. Bestätige sie nur bei einem Paket, das du selbst gebaut hast.",
-          "The warnings appear because the packages are not yet signed with Apple and Microsoft. Only confirm them for a package you built yourself.",
-        ),
+      title: t("Loge laden und installieren", "Download and install Loge"),
+      body: downloads(),
     },
     {
       id: "watch",
@@ -169,8 +223,8 @@ const desktopGuide = {
           "<b>Change something:</b> All the steps are under <b>Settings</b>.",
         ],
         [
-          "<b>Aktualisieren:</b> Installiere das neue Paket über das alte. Deine Einstellungen bleiben.",
-          "<b>Update:</b> Install the new package over the old one. Your settings stay.",
+          "<b>Aktualisieren:</b> Loge sucht selbst nach neuen Versionen, auch nach Testversionen. Installiert wird erst, wenn du unter <b>Settings → Updates</b> auf <b>Restart and install</b> klickst. Deine Einstellungen bleiben.",
+          "<b>Update:</b> Loge looks for new versions by itself, test versions included. It only installs one when you click <b>Restart and install</b> under <b>Settings → Updates</b>. Your settings stay.",
         ],
       ),
     },
@@ -223,6 +277,7 @@ volumes:
     name: loge-data
 `;
 const TUNNEL = `ssh -L 8080:localhost:8080 ${ADDRESS}`;
+const FINISHED = RELEASE.version.split("-")[0];
 const serverGuide = {
   title: t("Loge Server einrichten", "Set up Loge Server"),
   lead: t(
@@ -231,8 +286,8 @@ const serverGuide = {
   ),
   intro:
     tip(
-      "Loge Server ist in einem frühen Stand. Das Docker-Image ist öffentlich, veröffentlichte Versionen gibt es noch nicht.",
-      "Loge Server is at an early stage. The Docker image is public, but there are no releases yet.",
+      `Loge Server ist in einem frühen Stand. ${RELEASE.version} ist eine Testversion, eine fertige Version gibt es noch nicht.`,
+      `Loge Server is at an early stage. ${RELEASE.version} is a test version, there is no finished release yet.`,
     ) + p(...ENGLISH),
   steps: [
     {
@@ -272,6 +327,10 @@ const serverGuide = {
           "Loge itself is a single container. Make a folder on the server and save this file in it as <b>compose.yaml</b>:",
         ) +
         code(COMPOSE, t("Datei kopieren", "Copy file")) +
+        p(
+          `<b>Welche Version du bekommst:</b> Bis zur fertigen ${FINISHED} ist <code>latest</code> der neueste Entwicklungsstand. Möchtest du genau die Testversion, schreib in der Datei <code>${RELEASE.version}</code> statt <code>latest</code>. Dieser Stand ändert sich nicht mehr.`,
+          `<b>Which version you get:</b> Until the finished ${FINISHED}, <code>latest</code> is the newest state of development. If you want exactly the test version, write <code>${RELEASE.version}</code> in the file in place of <code>latest</code>. That version never changes.`,
+        ) +
         `<div class="warn" role="note"><p><b>${t("Bevor du startest", "Before you start")}</b></p>${list(
           [
             "<b>Der Docker-Socket macht Loge so mächtig wie root.</b> Wer das Panel steuert, steuert den ganzen Rechner. Gib dem Panel darum ein eigenes Passwort, das du sonst nirgends benutzt.",
@@ -493,13 +552,13 @@ const serverGuide = {
           ],
         ) +
         p(
-          "<b>Aktualisieren:</b> Veröffentlichte Versionen gibt es noch nicht, darum holst du den neuesten Stand selbst. Speichere zuerst eine Sicherung: <b>Updates → Download backup</b>. Dann im Ordner mit der Datei:",
-          "<b>Update:</b> There are no releases yet, so you fetch the newest state yourself. Save a backup first: <b>Updates → Download backup</b>. Then, in the folder with the file:",
+          "<b>Aktualisieren:</b> Das Panel bietet nur fertige Versionen an. Einen neueren Entwicklungsstand oder eine neuere Testversion holst du selbst. Speichere zuerst eine Sicherung: <b>Updates → Download backup</b>. Steht in deiner Datei eine Testversion, trag dort die neue ein. Dann im Ordner mit der Datei:",
+          "<b>Update:</b> The panel only offers finished releases. You fetch a newer state of development or a newer test version yourself. Save a backup first: <b>Updates → Download backup</b>. If your file names a test version, put the new one there. Then, in the folder with the file:",
         ) +
         code("docker compose pull\ndocker compose up -d") +
         p(
-          `Klicke danach im Panel unter <b>Settings → Apply</b> auf <b>Apply</b>, damit die Dienste nachziehen. Hast du Loge mit <b>docker run</b> gestartet, gelten <a href="${DOCS}updates.md#before-the-first-release">diese Schritte</a> (Englisch).`,
-          `After that, press <b>Apply</b> in the panel under <b>Settings → Apply</b>, so that the services follow. If you started Loge with <b>docker run</b>, use <a href="${DOCS}updates.md#before-the-first-release">these steps</a>.`,
+          `Klicke danach im Panel unter <b>Settings → Apply</b> auf <b>Apply</b>, damit die Dienste nachziehen. Hast du Loge mit <b>docker run</b> gestartet, gelten <a href="${DOCS}updates.md#updating-by-hand">diese Schritte</a> (Englisch).`,
+          `After that, press <b>Apply</b> in the panel under <b>Settings → Apply</b>, so that the services follow. If you started Loge with <b>docker run</b>, use <a href="${DOCS}updates.md#updating-by-hand">these steps</a>.`,
         ),
     },
     {
