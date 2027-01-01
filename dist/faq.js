@@ -33,8 +33,8 @@ const faq = [
         top: true,
         q: t("Ist Loge kostenlos?", "Is Loge free?"),
         a: t(
-          `Loge selbst ist kostenlos und Open Source (AGPL-3.0). Der Code ist <a href="${REPO}">öffentlich auf GitHub</a>, Loge Server gibt es als Docker-Image. Für Desktop gibt es noch keinen Download. Zum Streamen brauchst du zusätzlich ein Konto bei einem Debrid-Dienst. Das ist eine andere Firma, die Filme und Serien auf schnellen Servern bereithält, damit Loge sie von dort abspielen kann. Du bezahlst sie direkt, meist ein paar Euro im Monat. Ein Gratiskonto reicht nicht, Loge lehnt es ab.</p><p>Für das beste Erlebnis empfehlen wir ein Debrid-Konto. Loge Desktop streamt nur und braucht praktisch immer eines. Loge Server geht auch ohne: Es lädt Filme und Serien dann herunter, was länger dauert und Speicherplatz braucht. Dateien, die du schon hast, spielt es ebenfalls ab.`,
-          `Loge itself is free and open source (AGPL-3.0). The code is <a href="${REPO}">public on GitHub</a>, and Loge Server is available as a Docker image. There is no download for Desktop yet. For streaming, you also need an account with a debrid service. That is another company, which keeps films and series ready on fast servers so Loge can play them from there. You pay it directly, usually a few euros a month. A free plan is not enough: Loge does not accept it.</p><p>For the best results we recommend a debrid account. Loge Desktop only streams, so it practically always needs one. Loge Server also works without one: it then downloads films and series, which is slower and needs storage. It also plays files you already have.`,
+          `Loge selbst ist kostenlos und Open Source (AGPL-3.0). Der Code ist <a href="${REPO}">öffentlich auf GitHub</a>, Loge Server gibt es als Docker-Image, Loge Desktop als Testversion. Zum Streamen brauchst du zusätzlich ein Konto bei einem Debrid-Dienst. Das ist eine andere Firma, die Filme und Serien auf schnellen Servern bereithält, damit Loge sie von dort abspielen kann. Du bezahlst sie direkt, meist ein paar Euro im Monat. Ein Gratiskonto reicht nicht, Loge lehnt es ab.</p><p>Für das beste Erlebnis empfehlen wir ein Debrid-Konto. Loge Desktop streamt nur und braucht praktisch immer eines. Loge Server geht auch ohne: Es lädt Filme und Serien dann herunter, was länger dauert und Speicherplatz braucht. Dateien, die du schon hast, spielt es ebenfalls ab.`,
+          `Loge itself is free and open source (AGPL-3.0). The code is <a href="${REPO}">public on GitHub</a>, Loge Server is available as a Docker image and Loge Desktop as a test version. For streaming, you also need an account with a debrid service. That is another company, which keeps films and series ready on fast servers so Loge can play them from there. You pay it directly, usually a few euros a month. A free plan is not enough: Loge does not accept it.</p><p>For the best results we recommend a debrid account. Loge Desktop only streams, so it practically always needs one. Loge Server also works without one: it then downloads films and series, which is slower and needs storage. It also plays files you already have.`,
         ),
       },
       {
@@ -124,8 +124,8 @@ const faq = [
         id: "updates",
         q: t("Wie bekomme ich Updates?", "How do I get updates?"),
         a: t(
-          `Bisher gibt es keine veröffentlichten Versionen. Das Docker-Image entspricht immer dem neuesten Entwicklungsstand, und du holst es selbst. Die Befehle stehen in der <a href="${url("guide-server", "daily")}">Server-Anleitung</a>. Ab der ersten Version meldet Loge neue im Panel unter <b>Updates</b>. Für Desktop gibt es noch keinen Download.`,
-          `There are no releases so far. The Docker image is always the newest state of development, and you fetch it yourself. The <a href="${url("guide-server", "daily")}">Server guide</a> has the commands. From the first release on, Loge announces new ones in the panel under <b>Updates</b>. Desktop has no download yet.`,
+          `Loge Server meldet im Panel unter <b>Updates</b> nur fertige Versionen, und davon gibt es noch keine. Bis dahin holst du einen neueren Stand selbst. Die Befehle stehen in der <a href="${url("guide-server", "daily")}">Server-Anleitung</a>. Loge Desktop findet neue Testversionen selbst und installiert sie, wenn du zustimmst.`,
+          `Loge Server only announces finished releases in the panel under <b>Updates</b>, and there are none yet. Until then you fetch a newer state yourself. The <a href="${url("guide-server", "daily")}">Server guide</a> has the commands. Loge Desktop finds new test versions by itself and installs them when you agree.`,
         ),
       },
       {
@@ -146,16 +146,16 @@ const faq = [
         top: true,
         q: t("Kann ich Loge schon herunterladen?", "Can I download Loge yet?"),
         a: t(
-          `Server ja, Desktop noch nicht. Das Docker-Image von Loge Server ist öffentlich, und die <a href="${url("guide-server")}">Server-Anleitung</a> zeigt dir den Start. Es ist ein früher Stand, veröffentlichte Versionen gibt es noch nicht. Für Loge Desktop gibt es noch keinen Installer und keinen Termin. Den Code findest du <a href="${REPO}">auf GitHub</a>.`,
-          `Server yes, Desktop not yet. The Docker image of Loge Server is public, and the <a href="${url("guide-server")}">Server guide</a> shows you how to start it. It is an early build, and there are no releases yet. Loge Desktop has no installer and no date yet. The code is <a href="${REPO}">on GitHub</a>.`,
+          `Ja, als Testversion ${RELEASE.version}. Loge Desktop für Mac, Windows und Linux lädst du in der <a href="${url("guide-desktop", "install")}">Desktop-Anleitung</a>. Loge Server gibt es als Docker-Image, die <a href="${url("guide-server")}">Server-Anleitung</a> zeigt dir den Start. Eine fertige Version gibt es noch nicht, und vieles ändert sich noch.`,
+          `Yes, as the test version ${RELEASE.version}. Download Loge Desktop for Mac, Windows and Linux in the <a href="${url("guide-desktop", "install")}">Desktop guide</a>. Loge Server is a Docker image, and the <a href="${url("guide-server")}">Server guide</a> shows you how to start it. There is no finished release yet, and things still change.`,
         ),
       },
       {
         id: "code",
         q: t("Wo finde ich den Quellcode?", "Where can I find the source code?"),
         a: t(
-          `Auf <a href="${REPO}">github.com/loge-media/loge</a>. Er steht unter der Lizenz AGPL-3.0. Fertige Pakete für Desktop findest du dort noch nicht. Der Code dieser Website liegt in einem <a href="${SITE}">eigenen Repository</a>.`,
-          `On <a href="${REPO}">github.com/loge-media/loge</a>. It is licensed under AGPL-3.0. There are no ready-made Desktop packages there yet. The code of this website is in a <a href="${SITE}">repository of its own</a>.`,
+          `Auf <a href="${REPO}">github.com/loge-media/loge</a>. Er steht unter der Lizenz AGPL-3.0. Dort liegen auch die <a href="${REPO}/releases">Testversionen</a>. Der Code dieser Website liegt in einem <a href="${SITE}">eigenen Repository</a>.`,
+          `On <a href="${REPO}">github.com/loge-media/loge</a>. It is licensed under AGPL-3.0. The <a href="${REPO}/releases">test versions</a> are there, too. The code of this website is in a <a href="${SITE}">repository of its own</a>.`,
         ),
       },
       {
@@ -170,8 +170,8 @@ const faq = [
         id: "systems",
         q: t("Auf welchen Systemen läuft Loge?", "Which systems does Loge run on?"),
         a: t(
-          "Desktop läuft als Prototyp auf Macs mit Apple Silicon (ab macOS 13.5), unter Windows 10 und 11 (x64, ausprobiert nur mit 11) und auf Linux x64 (Debian 12, Ubuntu 22.04 oder neuer). Server braucht einen Rechner mit Intel- oder AMD-Prozessor und Docker. Ein Image für ARM, etwa für den Raspberry Pi, gibt es noch nicht. Für Macs mit Intel-Prozessor gibt es kein Desktop-Paket.",
-          "Desktop runs as a prototype on Apple Silicon Macs (macOS 13.5 or later), Windows 10 and 11 (x64, tried on 11 only) and Linux x64 (Debian 12, Ubuntu 22.04 or later). Server needs a computer with an Intel or AMD processor and Docker. There is no image for ARM yet, for example for a Raspberry Pi. There is no desktop package for Intel Macs.",
+          "Desktop läuft als Testversion auf Macs mit Apple Silicon (ab macOS 13.5), unter Windows 10 und 11 (x64, ausprobiert nur mit 11) und auf Linux x64 (Debian 12, Ubuntu 22.04 oder neuer). Server braucht einen Rechner mit Intel- oder AMD-Prozessor und Docker. Ein Image für ARM, etwa für den Raspberry Pi, gibt es noch nicht. Für Macs mit Intel-Prozessor gibt es kein Desktop-Paket.",
+          "Desktop runs as a test version on Apple Silicon Macs (macOS 13.5 or later), Windows 10 and 11 (x64, tried on 11 only) and Linux x64 (Debian 12, Ubuntu 22.04 or later). Server needs a computer with an Intel or AMD processor and Docker. There is no image for ARM yet, for example for a Raspberry Pi. There is no desktop package for Intel Macs.",
         ),
       },
     ],

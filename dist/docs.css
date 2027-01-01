@@ -212,6 +212,21 @@ code {
 .code button:hover {
   background: #3b3c42;
 }
+/* A download: the button and its size, then how to install it */
+.text .get {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 12px;
+}
+.text .get .pill {
+  display: inline-flex;
+  color: light-dark(white, #141416);
+  text-decoration: none;
+}
+.text .sums code {
+  font-size: 13px;
+}
 .further {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -35,7 +35,8 @@ const local = location.protocol === "file:",
     (hash && "#" + hash),
   page = document.documentElement.dataset.page || "index",
   start = (id) => (page === "index" ? "#" + id : url("index", id));
-// The public repository. The Server image is public (tag latest), but there are no releases and no Desktop downloads yet.
+// The public repository. There is a test version and no finished release yet: the image tag latest is the newest build of
+// master. Which test version, and where its Desktop packages are, is in release.js.
 const REPO = "https://github.com/loge-media/loge",
   DOCS = REPO + "/blob/master/docs/",
   SITE = "https://github.com/loge-media/website",
